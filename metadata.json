@@ -1,0 +1,6 @@
+{
+  "name": "ai-aarti.com Evaluation & Rating Suite",
+  "description": "Comprehensive rating, technical audit, and multidimensional portfolio assessment of ai-aarti.com (Aarti Sri Ravikumar's student research & civic tech ecosystem).",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

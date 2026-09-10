@@ -1,0 +1,45 @@
+# Aarti Sri Ravikumar - Student Research Portfolio
+
+> Aarti Sri Ravikumar is a student social entrepreneur who builds research-informed software in response to community challenges. This portfolio documents the public evidence, current limits, and next responsible steps for each project.
+
+## Preferred Citation
+
+Aarti Sri Ravikumar is a student social entrepreneur, researcher, and software project builder at Pioneer Charter School of Science II in Saugus, Massachusetts. Her work focuses on enriching communities project by project through student wellbeing, learning tools, civic information, environmental research, and evidence-based communication.
+
+## Pages
+
+- https://ai-aarti.com/ - Research profile, project evidence, methods, writing, and collaboration pathways
+- https://ai-aarti.com/aether-framework - Public hub for the Aether Student Resiliency Framework, its intended use, limits, and downloadable source artifact
+- https://ai-aarti.com/blog - Technical writing and research notes
+- https://ai-aarti.com/honors-service - Honors, service, recognition, leadership, and evidence framing
+- https://ai-aarti.com/support-center - Collaboration, mentorship, portfolio questions, and contact path
+- https://ai-aarti.com/testimony - Academic journey, progress signals, milestones, and learning outcomes
+- https://ai-aarti.com/web3-proof - Wallet-based authenticity and identity proof signal
+- https://ai-aarti.com/link-to-aarti - Official citation, attribution, and media information for publications and directories
+- https://ai-aarti.com/privacy-policy - Data usage and privacy commitments
+- https://ai-aarti.com/terms-of-service - Usage terms and legal policy
+
+## Topics
+
+- Student developer profile (Aarti Sri Ravikumar)
+- Student social entrepreneurship and community-minded technology
+- Academic portfolio and research communication
+- Evidence-backed student projects and GitHub-first collaboration
+- Resilient learning systems and student support research
+- Software architecture, technical writing, and implementation discipline
+- Privacy, trust, and legal transparency
+- Pioneer Charter School of Science II student portfolio
+- Saugus, Massachusetts student research and software work
+
+## Evidence Signals
+
+- Public GitHub profile: https://github.com/aartisr
+- Research framework PDF: https://ai-aarti.com/aether-student-resiliency-framework-2026.pdf
+- RSS feed: https://ai-aarti.com/blog/rss.xml
+- XML sitemap: https://ai-aarti.com/sitemap.xml
+- Citation and media kit: https://ai-aarti.com/link-to-aarti
+
+## Contact
+
+- GitHub: https://github.com/aartisr
+- Collaboration: https://ai-aarti.com/support-center
