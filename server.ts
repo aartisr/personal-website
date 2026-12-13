@@ -35,6 +35,12 @@ const routeSeo: Record<string, { title: string; description: string; name: strin
     name: 'Interactive Research Labs — Aarti Sri Ravikumar',
     type: 'CollectionPage',
   },
+  '/contact': {
+    title: 'Start a Conversation | Aarti Sri Ravikumar',
+    description: 'Share a research, civic technology, education, or review question with Aarti Sri Ravikumar. Send enough context for a useful first reply.',
+    name: 'Start a Conversation — Aarti Sri Ravikumar',
+    type: 'ContactPage',
+  },
   '/site-quality': {
     title: 'Site Quality & Methodology | ai-aarti.com',
     description: 'Transparent site quality, accessibility, technical, and discoverability methodology for ai-aarti.com.',
@@ -101,6 +107,74 @@ function getGenAI(): GoogleGenAI | null {
 // Health check endpoint
 app.get('/api/health', (req, res) => {
   res.json({ status: 'ok', timestamp: new Date().toISOString() });
+});
+
+const contactSubmissions = new Map<string, number>();
+
+function cleanContactValue(value: unknown, maxLength: number): string {
+  return typeof value === 'string' ? value.trim().slice(0, maxLength) : '';
+}
+
+app.post('/api/contact', async (req, res) => {
+  const body = req.body || {};
+  const honeypot = cleanContactValue(body.website, 200);
+  if (honeypot) return res.status(400).json({ success: false, error: 'Unable to submit this inquiry.' });
+
+  const name = cleanContactValue(body.name, 120);
+  const email = cleanContactValue(body.email, 240);
+  const organization = cleanContactValue(body.organization, 160);
+  const inquiryType = cleanContactValue(body.inquiryType, 120);
+  const project = cleanContactValue(body.project, 160);
+  const timeline = cleanContactValue(body.timeline, 120);
+  const message = cleanContactValue(body.message, 5000);
+
+  if (!name || !email || !message || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+    return res.status(400).json({ success: false, error: 'Please provide your name, a valid email, and a short message.' });
+  }
+
+  const now = Date.now();
+  const previous = contactSubmissions.get(email.toLowerCase()) || 0;
+  if (now - previous < 60_000) return res.status(429).json({ success: false, error: 'Please wait a minute before sending another inquiry.' });
+  contactSubmissions.set(email.toLowerCase(), now);
+
+  const apiKey = process.env.RESEND_API_KEY;
+  const from = process.env.CONTACT_FROM_EMAIL || 'website@ai-aarti.com';
+  if (!apiKey) {
+    return res.status(503).json({ success: false, configured: false, error: 'Email delivery is not configured yet.' });
+  }
+
+  const subject = `[ai-aarti.com] ${inquiryType || 'New conversation'} from ${name}`;
+  const details = [
+    `Name: ${name}`,
+    `Email: ${email}`,
+    `Organization: ${organization || 'Not provided'}`,
+    `Inquiry type: ${inquiryType || 'Not provided'}`,
+    `Project or area: ${project || 'Not provided'}`,
+    `Timeline: ${timeline || 'Not provided'}`,
+    '',
+    'Message:',
+    message,
+  ].join('\n');
+
+  try {
+    const sendEmail = (payload: Record<string, unknown>) => fetch('https://api.resend.com/emails', {
+      method: 'POST',
+      headers: { Authorization: `Bearer ${apiKey}`, 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload),
+    });
+    const [ownerResponse, acknowledgementResponse] = await Promise.all([
+      sendEmail({ from, to: ['ceo@ai-aarti.com'], reply_to: email, subject, text: details }),
+      sendEmail({ from, to: [email], subject: 'We received your message — ai-aarti.com', text: `Hi ${name},\n\nThank you for starting a conversation with ai-aarti.com. Your message was received and sent to Aarti Sri Ravikumar at ceo@ai-aarti.com. A reply typically follows within 48–72 hours.\n\nFor your records, here is your message:\n\n${details}\n\n— ai-aarti.com` }),
+    ]);
+    if (!ownerResponse.ok || !acknowledgementResponse.ok) {
+      console.error('Contact email delivery failed', await ownerResponse.text(), await acknowledgementResponse.text());
+      return res.status(502).json({ success: false, error: 'The message could not be delivered. Please email ceo@ai-aarti.com directly.' });
+    }
+    return res.json({ success: true });
+  } catch (error) {
+    console.error('Contact submission failed', error);
+    return res.status(502).json({ success: false, error: 'The message could not be delivered. Please email ceo@ai-aarti.com directly.' });
+  }
 });
 
 // Dynamic AI Evaluation Endpoint

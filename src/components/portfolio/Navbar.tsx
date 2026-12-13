@@ -16,7 +16,7 @@ import {
 } from 'lucide-react';
 import { useTheme } from '../../theme/ThemeProvider';
 
-export type AppViewMode = 'portfolio' | 'projects-page' | 'awards-page' | 'labs-page' | 'audit' | 'editor';
+export type AppViewMode = 'portfolio' | 'projects-page' | 'awards-page' | 'labs-page' | 'contact-page' | 'audit' | 'editor';
 
 interface NavbarProps {
   currentView: AppViewMode;
@@ -63,6 +63,12 @@ export const Navbar: React.FC<NavbarProps> = ({
   }, []);
 
   const goToSection = (sectionId: string) => {
+    if (sectionId === 'contact') {
+      onSelectView('contact-page');
+      setMobileMenuOpen(false);
+      setMoreOpen(false);
+      return;
+    }
     onSelectView('portfolio');
     onNavigateSection(sectionId);
     setMobileMenuOpen(false);

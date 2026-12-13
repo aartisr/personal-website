@@ -1,7 +1,7 @@
 import type { Data } from '@puckeditor/core';
 import type { DimensionScore, HonorAward, PortfolioProject } from '../types';
 
-export type PuckPageId = 'portfolio' | 'projects-page' | 'awards-page' | 'labs-page' | 'audit';
+export type PuckPageId = 'portfolio' | 'projects-page' | 'awards-page' | 'labs-page' | 'contact-page' | 'audit';
 
 export interface PuckRuntime {
   projects: PortfolioProject[];

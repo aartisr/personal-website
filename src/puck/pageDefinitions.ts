@@ -10,6 +10,7 @@ export const PAGE_DEFINITIONS: Record<PuckPageId, PuckPageDefinition> = {
   'projects-page': { label: 'Projects', blocks: ['ProjectsPage', 'PortfolioFooter'] },
   'awards-page': { label: 'Awards', blocks: ['AwardsPage', 'PortfolioFooter'] },
   'labs-page': { label: 'Live labs', blocks: ['InteractiveLabsHub', 'PortfolioFooter'] },
+  'contact-page': { label: 'Start a conversation', blocks: ['CollaborateSection', 'PortfolioFooter'] },
   audit: { label: 'Site quality', blocks: ['AuditHeader', 'RatingHero', 'ScorecardMatrix', 'ProjectDeepDive', 'InteractiveScoreCustomizer', 'AIReviewGenerator', 'SiteHealthAudit', 'ActionableRoadmap', 'AuditFooter'] },
 };
 

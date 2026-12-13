@@ -20,6 +20,7 @@ export default function App() {
     if (pathname === '/projects') return 'projects-page';
     if (pathname === '/honors') return 'awards-page';
     if (pathname === '/labs') return 'labs-page';
+    if (pathname === '/contact') return 'contact-page';
     if (pathname === '/site-quality') return 'audit';
     return 'portfolio';
   };
@@ -32,22 +33,43 @@ export default function App() {
     'projects-page': '/projects',
     'awards-page': '/honors',
     'labs-page': '/labs',
+    'contact-page': '/contact',
     audit: '/site-quality',
     editor: '/editor',
   };
   const setViewMode = (nextView: AppViewMode) => {
+    const viewChanged = viewMode !== nextView;
     setViewModeState(nextView);
     const nextRoute = viewToRoute[nextView];
     if (window.location.pathname !== nextRoute) {
       window.history.pushState({ view: nextView }, '', nextRoute);
     }
+    if (viewChanged) {
+      window.scrollTo({ top: 0, behavior: 'auto' });
+    }
   };
 
   useEffect(() => {
-    const handlePopState = () => setViewModeState(routeToView(window.location.pathname));
+    const handlePopState = () => {
+      setViewModeState(routeToView(window.location.pathname));
+      window.scrollTo({ top: 0, behavior: 'auto' });
+    };
     window.addEventListener('popstate', handlePopState);
     return () => window.removeEventListener('popstate', handlePopState);
   }, []);
+
+  useEffect(() => {
+    if (viewMode !== 'portfolio') return;
+    const sectionIds = ['hero', 'featured-research', 'method'];
+    const sections = sectionIds.map((id) => document.getElementById(id)).filter(Boolean) as HTMLElement[];
+    if (!sections.length) return;
+    const observer = new IntersectionObserver((entries) => {
+      const visible = entries.filter((entry) => entry.isIntersecting).sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
+      if (visible) setActiveSection(visible.target.id);
+    }, { rootMargin: '-18% 0px -62% 0px', threshold: [0.1, 0.35, 0.7] });
+    sections.forEach((section) => observer.observe(section));
+    return () => observer.disconnect();
+  }, [viewMode]);
 
   useEffect(() => {
     const pageMeta: Record<AppViewMode, { title: string; description: string }> = {
@@ -66,6 +88,10 @@ export default function App() {
       'labs-page': {
         title: 'Interactive Research Labs | Aarti Sri Ravikumar',
         description: 'Interactive demonstrations for Aether student resiliency, Boston MBTA transit analysis, urban climate resilience, and machine discoverability research.',
+      },
+      'contact-page': {
+        title: 'Start a Conversation | Aarti Sri Ravikumar',
+        description: 'Share a research, civic technology, education, or review question with Aarti Sri Ravikumar. Send enough context for a useful first reply.',
       },
       audit: {
         title: 'Site Quality & Methodology | ai-aarti.com',
@@ -298,13 +324,47 @@ export default function App() {
           onViewLabs={puckRuntime.onViewLabs}
         />
 
+        {viewMode !== 'portfolio' && viewMode !== 'editor' && (
+          <div className="site-wayfinding border-b border-slate-200 bg-slate-100/85 px-4 py-2.5 text-xs font-semibold text-slate-600 sm:px-6 lg:px-8">
+            <div className="mx-auto flex max-w-7xl items-center gap-2">
+              <button type="button" onClick={() => setViewMode('portfolio')} className="rounded-md px-1.5 py-1 text-indigo-700 transition-colors hover:bg-white hover:text-indigo-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500">Overview</button>
+              <span aria-hidden="true" className="text-slate-400">/</span>
+              <span aria-current="page" className="text-slate-900">{({ 'projects-page': 'Projects', 'awards-page': 'Honors', 'labs-page': 'Live Labs', 'contact-page': 'Start a conversation', audit: 'Site Quality' } as Record<string, string>)[viewMode]}</span>
+            </div>
+          </div>
+        )}
+
         <main id="main-content" tabIndex={-1} className="flex-1 outline-none">
           {viewMode === 'portfolio' && <PuckPageRenderer page="portfolio" data={getPuckData('portfolio')} runtime={puckRuntime} />}
           {viewMode === 'projects-page' && <PuckPageRenderer page="projects-page" data={getPuckData('projects-page')} runtime={puckRuntime} />}
           {viewMode === 'awards-page' && <PuckPageRenderer page="awards-page" data={getPuckData('awards-page')} runtime={puckRuntime} />}
           {viewMode === 'labs-page' && <PuckPageRenderer page="labs-page" data={getPuckData('labs-page')} runtime={puckRuntime} />}
+          {viewMode === 'contact-page' && <PuckPageRenderer page="contact-page" data={getPuckData('contact-page')} runtime={puckRuntime} />}
           {viewMode === 'audit' && <PuckPageRenderer page="audit" data={getPuckData('audit')} runtime={puckRuntime} />}
         </main>
+
+        {viewMode !== 'portfolio' && viewMode !== 'editor' && (
+          <nav aria-label="Continue exploring" className="site-route-footer border-t border-slate-200 bg-slate-100/90 px-4 py-8 sm:px-6 lg:px-8">
+            <div className="mx-auto flex max-w-7xl flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+              <div>
+                <p className="text-xs font-black uppercase tracking-[0.16em] text-slate-500">Continue exploring</p>
+                <p className="mt-1 text-sm text-slate-700">Choose another part of the public research record.</p>
+              </div>
+              <div className="flex flex-wrap gap-2">
+                <button type="button" onClick={() => setViewMode('portfolio')} className="rounded-xl bg-slate-950 px-3.5 py-2.5 text-xs font-bold text-white transition-colors hover:bg-indigo-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500">Overview</button>
+                {([
+                  ['projects-page', 'Projects'],
+                  ['awards-page', 'Honors'],
+                  ['labs-page', 'Live Labs'],
+                  ['contact-page', 'Conversation'],
+                  ['audit', 'Site quality'],
+                ] as Array<[AppViewMode, string]>).filter(([page]) => page !== viewMode).map(([page, label]) => (
+                  <button key={page} type="button" onClick={() => setViewMode(page)} className="rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-xs font-bold text-slate-700 transition-colors hover:border-indigo-400 hover:text-indigo-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500">{label}</button>
+                ))}
+              </div>
+            </div>
+          </nav>
+        )}
       </div>
       {viewMode === 'editor' && <PuckEditorPage runtime={puckRuntime} onExit={() => setViewMode('portfolio')} />}
     </div>
