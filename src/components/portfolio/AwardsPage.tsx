@@ -22,12 +22,18 @@ interface AwardsPageProps {
   awards: HonorAward[];
   onAddAward: (newAward: HonorAward) => void;
   onNavigateHome: () => void;
+  pageEyebrow?: string;
+  pageTitle?: string;
+  pageDescription?: string;
 }
 
 export const AwardsPage: React.FC<AwardsPageProps> = ({
   awards,
   onAddAward,
   onNavigateHome,
+  pageEyebrow = 'Verified academic & civic distinction registry',
+  pageTitle = 'Honors & Civic Leadership Registry',
+  pageDescription = 'A documented, chronological record of recognitions with public evidence links and careful wording.',
 }) => {
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedLevel, setSelectedLevel] = useState<string>('All');
@@ -124,13 +130,13 @@ export const AwardsPage: React.FC<AwardsPageProps> = ({
             <div>
               <div className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-amber-50 text-amber-800 border border-amber-200 mb-2">
                 <Trophy className="w-3.5 h-3.5 mr-1 text-amber-600" />
-                Verified academic & civic distinction registry
+                {pageEyebrow}
               </div>
               <h1 className="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight font-display">
-                Honors & Civic Leadership Registry
+                {pageTitle}
               </h1>
               <p className="mt-1 text-sm text-slate-600 max-w-2xl">
-                A documented, chronological record of competitive awards, research prizes, computer science fellowships, and community service recognitions earned by Aarti Sri Ravikumar.
+                {pageDescription}
               </p>
             </div>
 

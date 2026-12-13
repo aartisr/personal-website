@@ -6,6 +6,8 @@ interface HeaderProps {
   onPrint: () => void;
   activeSection: string;
   onSelectSection: (section: string) => void;
+  brandLabel?: string;
+  subtitle?: string;
 }
 
 export const Header: React.FC<HeaderProps> = ({
@@ -13,6 +15,8 @@ export const Header: React.FC<HeaderProps> = ({
   onPrint,
   activeSection,
   onSelectSection,
+  brandLabel = 'ai-aarti.com Evaluation',
+  subtitle = 'Aarti Sri Ravikumar • Pioneer Charter School of Science II',
 }) => {
   const navItems = [
     { id: 'overview', label: 'Quality overview' },
@@ -36,14 +40,14 @@ export const Header: React.FC<HeaderProps> = ({
             <div className="min-w-0">
               <div className="flex items-center space-x-2">
                 <span className="truncate font-bold text-slate-900 text-sm tracking-tight font-display">
-                  ai-aarti.com Evaluation
+                  {brandLabel}
                 </span>
                 <span className="hidden items-center rounded-full border border-emerald-200/60 bg-emerald-50 px-2 py-0.2 text-[10px] font-semibold text-emerald-700 sm:inline-flex">
                   Site quality checks
                 </span>
               </div>
               <p className="text-[11px] text-slate-500 hidden sm:block">
-                Aarti Sri Ravikumar • Pioneer Charter School of Science II
+                {subtitle}
               </p>
             </div>
           </div>

@@ -6,9 +6,22 @@ import { motion } from 'motion/react';
 interface HeroSectionProps {
   onNavigateSection: (id: string) => void;
   onViewAllProjects?: () => void;
+  recognitionLabel?: string;
+  safetyLabel?: string;
+  headline?: string;
+  highlightedHeadline?: string;
+  description?: string;
 }
 
-export const HeroSection: React.FC<HeroSectionProps> = ({ onNavigateSection, onViewAllProjects }) => {
+export const HeroSection: React.FC<HeroSectionProps> = ({
+  onNavigateSection,
+  onViewAllProjects,
+  recognitionLabel = '2026 recognition record with public evidence',
+  safetyLabel = 'Evidence-Led & Non-Clinical',
+  headline = 'Turning Community Challenges Into',
+  highlightedHeadline = 'Resilient Systems.',
+  description = 'I am Aarti Sri Ravikumar, a student developer and researcher at Pioneer Charter School of Science II (PCSS-II) in Saugus, MA. Across an evolving body of projects, I explore how software, data, and computational systems can support learning, human resilience, civic life, climate adaptation, robotics, and responsible AI—with practical usefulness, transparency, and clear boundaries around what each project can claim.',
+}) => {
   return (
     <section id="hero" className="site-hero relative overflow-hidden py-14 sm:py-20 border-b border-slate-200/80">
       {/* Subtle background decorative shapes */}
@@ -23,27 +36,23 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onNavigateSection, onV
             <div className="flex flex-wrap items-center gap-2">
               <span className="inline-flex items-center px-3 py-1 rounded-full text-xs font-bold bg-indigo-100 text-indigo-800 border border-indigo-200">
                 <Award className="w-3.5 h-3.5 mr-1 text-indigo-600" />
-                2026 recognition record with public evidence
+                {recognitionLabel}
               </span>
               <span className="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-800 border border-emerald-200">
                 <ShieldCheck className="w-3.5 h-3.5 mr-1 text-emerald-600" />
-                Evidence-Led & Non-Clinical
+                {safetyLabel}
               </span>
             </div>
 
             <div className="space-y-3">
               <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-slate-900 tracking-tight leading-[1.15] font-display">
-                Turning Community Challenges Into{' '}
+                {headline}{' '}
                 <span className="site-gradient-text">
-                  Resilient Systems.
+                  {highlightedHeadline}
                 </span>
               </h1>
               <p className="text-base sm:text-lg text-slate-700 leading-relaxed max-w-3xl">
-                I am <strong className="text-slate-900">Aarti Sri Ravikumar</strong>, a student developer and researcher at{' '}
-                <strong className="text-indigo-900">Pioneer Charter School of Science II (PCSS-II)</strong> in Saugus, MA. Across
-                an evolving body of projects, I explore how software, data, and computational systems can support learning, human
-                resilience, civic life, climate adaptation, robotics, and responsible AI—with practical usefulness, transparency,
-                and clear boundaries around what each project can claim.
+                {description}
               </p>
             </div>
 

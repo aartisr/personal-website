@@ -8,11 +8,17 @@ import { Sparkles, HeartHandshake, Bus, Trees, Bot, Award, Play } from 'lucide-r
 interface InteractiveLabsHubProps {
   activeLabTab?: string;
   onTabChange?: (tab: string) => void;
+  pageEyebrow?: string;
+  pageTitle?: string;
+  pageDescription?: string;
 }
 
 export const InteractiveLabsHub: React.FC<InteractiveLabsHubProps> = ({
   activeLabTab = 'aether-lab',
   onTabChange,
+  pageEyebrow = 'Interactive research sandboxes',
+  pageTitle = 'Live Research Sandboxes & Interactive Simulators',
+  pageDescription = "Interact with the models, guardrails, and data workflows behind Aarti Sri Ravikumar's public research projects.",
 }) => {
   const [internalTab, setInternalTab] = useState<string>(activeLabTab);
 
@@ -57,13 +63,13 @@ export const InteractiveLabsHub: React.FC<InteractiveLabsHubProps> = ({
           <div>
             <div className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-100 text-emerald-900 border border-emerald-300 mb-2">
               <Play className="w-3.5 h-3.5 mr-1 text-emerald-600 fill-emerald-600" />
-              10.0 Standard • Zero-Click Interactive Sandboxes
+              {pageEyebrow}
             </div>
             <h2 className="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight font-display">
-              Live Research Sandboxes & Interactive Simulators
+              {pageTitle}
             </h2>
             <p className="mt-1 text-sm text-slate-700 max-w-2xl">
-              Directly interact with the underlying models, ethical guardrails, and data pipelines powering Aarti Sri Ravikumar's civic platforms.
+              {pageDescription}
             </p>
           </div>
 

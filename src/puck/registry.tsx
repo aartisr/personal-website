@@ -30,17 +30,37 @@ import { createSectionComponent, EditableTextSection } from './sections';
 import type { PuckRuntime } from './types';
 
 export function createPuckConfig(runtime: PuckRuntime): Config {
-  const section = (label: string, render: () => React.ReactNode) => createSectionComponent(label, render);
+  const section = (label: string, render: (props: any) => React.ReactNode, extraFields: Record<string, any> = {}, extraDefaults: Record<string, any> = {}) => createSectionComponent(label, render, extraFields, extraDefaults);
 
   return {
     components: {
       EditableTextSection,
-      HeroSection: section('Hero', () => <HeroSection onNavigateSection={runtime.onNavigateSection} onViewAllProjects={runtime.onViewProjects} />),
+      HeroSection: section('Hero', (props) => <HeroSection {...props} onNavigateSection={runtime.onNavigateSection} onViewAllProjects={runtime.onViewProjects} />, {
+        recognitionLabel: { type: 'text', label: 'Recognition label' },
+        safetyLabel: { type: 'text', label: 'Safety label' },
+        headline: { type: 'text', label: 'Headline' },
+        highlightedHeadline: { type: 'text', label: 'Highlighted headline' },
+        description: { type: 'textarea', label: 'Intro description' },
+      }, {
+        recognitionLabel: '2026 recognition record with public evidence',
+        safetyLabel: 'Evidence-Led & Non-Clinical',
+        headline: 'Turning Community Challenges Into',
+        highlightedHeadline: 'Resilient Systems.',
+        description: 'I am Aarti Sri Ravikumar, a student developer and researcher at Pioneer Charter School of Science II (PCSS-II) in Saugus, MA. Across an evolving body of projects, I explore how software, data, and computational systems can support learning, human resilience, civic life, climate adaptation, robotics, and responsible AI—with practical usefulness, transparency, and clear boundaries around what each project can claim.',
+      }),
       ResearchAgendaSection: section('Research agenda', () => <ResearchAgendaSection projects={runtime.projects} onSelectLab={runtime.onSelectLab} onViewAllProjects={runtime.onViewProjects} />),
       ResearchPortfolioOverview: section('Research portfolio overview', () => <ResearchPortfolioOverview onViewAllProjects={runtime.onViewProjects} />),
       RepositoryPortfolioSection: section('Full repository portfolio', () => <RepositoryPortfolioSection />),
       FeaturedResearchSection: section('Featured research dossiers', () => <FeaturedResearchSection onViewAllProjects={runtime.onViewProjects} />),
-      InteractiveLabsHub: section('Interactive labs', () => <InteractiveLabsHub activeLabTab={runtime.activeLabTab} onTabChange={runtime.onSelectLab} />),
+      InteractiveLabsHub: section('Interactive labs', (props) => <InteractiveLabsHub {...props} activeLabTab={runtime.activeLabTab} onTabChange={runtime.onSelectLab} />, {
+        pageEyebrow: { type: 'text', label: 'Page eyebrow' },
+        pageTitle: { type: 'text', label: 'Page title' },
+        pageDescription: { type: 'textarea', label: 'Page description' },
+      }, {
+        pageEyebrow: 'Interactive research sandboxes',
+        pageTitle: 'Live Research Sandboxes & Interactive Simulators',
+        pageDescription: "Interact with the models, guardrails, and data workflows behind Aarti Sri Ravikumar's public research projects.",
+      }),
       AetherFrameworkSection: section('Aether framework', () => <AetherFrameworkSection onOpenLab={() => runtime.onSelectLab('aether-lab')} />),
       MethodologySection: section('Methodology', () => <MethodologySection />),
       HonorsServiceSection: section('Honors and awards', () => <HonorsServiceSection awards={runtime.awards} onViewAllAwards={runtime.onViewAwards} />),
@@ -50,9 +70,31 @@ export function createPuckConfig(runtime: PuckRuntime): Config {
       CollaborateSection: section('Collaboration', () => <CollaborateSection />),
       FAQSection: section('FAQ', () => <FAQSection />),
       PortfolioFooter: section('Portfolio footer', () => <PortfolioFooter onNavigateSection={runtime.onNavigateSection} onViewProjects={runtime.onViewProjects} onViewAwards={runtime.onViewAwards} onViewLabs={runtime.onViewLabs} onOpenAudit={runtime.onOpenAudit} />),
-      ProjectsPage: section('Projects directory', () => <ProjectsPage projects={runtime.projects} onAddProject={runtime.onAddProject} onOpenLab={runtime.onSelectLab} onNavigateHome={runtime.onNavigateHome} />),
-      AwardsPage: section('Awards registry', () => <AwardsPage awards={runtime.awards} onAddAward={runtime.onAddAward} onNavigateHome={runtime.onNavigateHome} />),
-      AuditHeader: section('Audit header', () => <AuditHeader currentScore={runtime.calculatedScore} onPrint={runtime.onPrint} activeSection="overview" onSelectSection={runtime.onNavigateSection} />),
+      ProjectsPage: section('Projects directory', (props) => <ProjectsPage {...props} projects={runtime.projects} onAddProject={runtime.onAddProject} onOpenLab={runtime.onSelectLab} onNavigateHome={runtime.onNavigateHome} />, {
+        pageEyebrow: { type: 'text', label: 'Page eyebrow' },
+        pageTitle: { type: 'text', label: 'Page title' },
+        pageDescription: { type: 'textarea', label: 'Page description' },
+      }, {
+        pageEyebrow: 'Evidence-led research & engineering index',
+        pageTitle: 'Projects & Computational Systems',
+        pageDescription: 'A growing catalog of public repositories, active research, and documented project scope by Aarti Sri Ravikumar.',
+      }),
+      AwardsPage: section('Awards registry', (props) => <AwardsPage {...props} awards={runtime.awards} onAddAward={runtime.onAddAward} onNavigateHome={runtime.onNavigateHome} />, {
+        pageEyebrow: { type: 'text', label: 'Page eyebrow' },
+        pageTitle: { type: 'text', label: 'Page title' },
+        pageDescription: { type: 'textarea', label: 'Page description' },
+      }, {
+        pageEyebrow: 'Verified academic & civic distinction registry',
+        pageTitle: 'Honors & Civic Leadership Registry',
+        pageDescription: 'A documented, chronological record of recognitions with public evidence links and careful wording.',
+      }),
+      AuditHeader: section('Audit header', (props) => <AuditHeader {...props} currentScore={runtime.calculatedScore} onPrint={runtime.onPrint} activeSection="overview" onSelectSection={runtime.onNavigateSection} />, {
+        brandLabel: { type: 'text', label: 'Brand label' },
+        subtitle: { type: 'text', label: 'Subtitle' },
+      }, {
+        brandLabel: 'ai-aarti.com Evaluation',
+        subtitle: 'Aarti Sri Ravikumar • Pioneer Charter School of Science II',
+      }),
       RatingHero: section('Rating overview', () => <RatingHero score={runtime.calculatedScore} onNavigateToMatrix={() => runtime.onNavigateSection('matrix')} onNavigateToCustomizer={() => runtime.onNavigateSection('customizer')} />),
       ScorecardMatrix: section('Scorecard matrix', () => <ScorecardMatrix dimensions={runtime.dimensions} />),
       ProjectDeepDive: section('Project deep dives', () => <ProjectDeepDive />),

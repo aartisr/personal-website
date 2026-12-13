@@ -28,6 +28,9 @@ interface ProjectsPageProps {
   onAddProject: (newProject: PortfolioProject) => void;
   onOpenLab: (labId: string) => void;
   onNavigateHome: () => void;
+  pageEyebrow?: string;
+  pageTitle?: string;
+  pageDescription?: string;
 }
 
 export const ProjectsPage: React.FC<ProjectsPageProps> = ({
@@ -35,6 +38,9 @@ export const ProjectsPage: React.FC<ProjectsPageProps> = ({
   onAddProject,
   onOpenLab,
   onNavigateHome,
+  pageEyebrow = 'Evidence-led research & engineering index',
+  pageTitle = 'Projects & Computational Systems',
+  pageDescription = 'A growing catalog of public repositories, active research, and documented project scope by Aarti Sri Ravikumar.',
 }) => {
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedCategory, setSelectedCategory] = useState<string>('All');
@@ -154,13 +160,13 @@ export const ProjectsPage: React.FC<ProjectsPageProps> = ({
             <div>
               <div className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-indigo-50 text-indigo-700 border border-indigo-100 mb-2">
                 <Layers className="w-3.5 h-3.5 mr-1 text-indigo-600" />
-                Evidence-led research & engineering index
+                {pageEyebrow}
               </div>
               <h1 className="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight font-display">
-                Projects & Computational Systems
+                {pageTitle}
               </h1>
               <p className="mt-1 text-sm text-slate-600 max-w-2xl">
-                A growing catalog of public repositories, detailed case studies, active research sandboxes, open specifications, and community data pipelines by Aarti Sri Ravikumar.
+                {pageDescription}
               </p>
             </div>
 
