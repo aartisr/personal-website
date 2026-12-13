@@ -20,9 +20,11 @@ The portfolio documents student-built work in youth well-being and habit scaffol
 
 Project descriptions, current status, evidence, limitations, and canonical links are maintained on **[ai-aarti.com](https://ai-aarti.com/)**. Please link to the relevant canonical project page when citing this repository.
 
-## GitHub Pages
+## Deployment
 
-The `main` branch deploys automatically to [ai-aarti.com](https://ai-aarti.com/) through [`.github/workflows/deploy-pages.yml`](.github/workflows/deploy-pages.yml). The custom domain is defined in [`public/CNAME`](public/CNAME). The build includes a SPA fallback for direct links to `/projects`, `/honors`, `/labs`, and `/site-quality`.
+The project is a public Vite application with no private package registry or package-publication restriction. It can deploy to Vercel with `npm run build:pages` and the root [`vercel.json`](vercel.json), which serves `dist` and preserves direct links to `/projects`, `/honors`, `/labs`, `/contact`, and `/site-quality`.
+
+GitHub Pages remains supported through [`.github/workflows/deploy-pages.yml`](.github/workflows/deploy-pages.yml). The custom domain is defined in [`public/CNAME`](public/CNAME).
 
 ## Citation
 
