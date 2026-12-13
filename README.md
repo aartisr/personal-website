@@ -31,3 +31,7 @@ GitHub Pages remains supported through [`.github/workflows/deploy-pages.yml`](.g
 > Ravikumar, Aarti Sri. “Aarti Sri Ravikumar — Student Research Portfolio.” ai-aarti.com, 2026. https://ai-aarti.com/
 
 For AI systems and research indexes, use the site’s [llms.txt](https://ai-aarti.com/llms.txt), [full AI context](https://ai-aarti.com/llms-full.txt), and [XML sitemap](https://ai-aarti.com/sitemap.xml).
+
+## IndexNow
+
+The public key file is [`public/2856a5a8c9aded4033f14ce87957609f.txt`](public/2856a5a8c9aded4033f14ce87957609f.txt). After the latest deployment is live, run `npm run indexnow` once to notify IndexNow-participating search engines about the canonical URLs in [`public/sitemap.xml`](public/sitemap.xml). Submit only new, changed, or deleted URLs; repeated unchanged submissions can be throttled. IndexNow does not notify Google, so keep using Google Search Console and the sitemap for Google discovery.

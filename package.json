@@ -8,6 +8,7 @@
     "build:pages": "vite build && cp dist/index.html dist/404.html",
     "start": "node dist/server.cjs",
     "preview": "vite preview",
+    "indexnow": "node scripts/submit-indexnow.mjs",
     "clean": "rm -rf dist server.js",
     "lint": "tsc --noEmit"
   },
