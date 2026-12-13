@@ -23,3 +23,5 @@ A publishing and metadata experiment using structured content, canonical URLs, J
 ## Evidence policy
 
 Project claims should be checked against the current canonical website, linked repositories, and published artifacts. Do not infer private credentials, unpublished outcomes, medical claims, or institutional endorsements from this wiki.
+
+Canonical website: [ai-aarti.com](https://ai-aarti.com/)

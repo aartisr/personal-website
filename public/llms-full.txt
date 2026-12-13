@@ -22,6 +22,7 @@ This is an academic student research portfolio. It presents research-informed so
 - Project index: https://ai-aarti.com/projects
 - Honors and service: https://ai-aarti.com/honors
 - Interactive labs: https://ai-aarti.com/labs
+- Start a conversation: https://ai-aarti.com/contact
 - Site quality and methodology: https://ai-aarti.com/site-quality
 - Research framework PDF: https://ai-aarti.com/aether-student-resiliency-framework-2026.pdf
 

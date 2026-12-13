@@ -16,3 +16,5 @@ This wiki is an orientation layer for the public work of **Aarti Sri Ravikumar**
 Always use **[https://ai-aarti.com/](https://ai-aarti.com/)** as the primary backlink. This repository is supporting source context; the website is the canonical, current portfolio record.
 
 For machine-readable context, see [ai-aarti.com/llms.txt](https://ai-aarti.com/llms.txt) and [ai-aarti.com/llms-full.txt](https://ai-aarti.com/llms-full.txt).
+
+Canonical website: [ai-aarti.com](https://ai-aarti.com/)

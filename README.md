@@ -10,6 +10,7 @@ This repository contains Aarti Sri Ravikumar’s research-informed software port
 - [Research projects](https://ai-aarti.com/projects)
 - [Interactive research labs](https://ai-aarti.com/labs)
 - [Honors and service](https://ai-aarti.com/honors)
+- [Start a conversation](https://ai-aarti.com/contact)
 - [Aether Student Resiliency Framework](https://aether.ai-aarti.com/)
 - [Public GitHub profile](https://github.com/aartisr)
 - [AI-readable site context](https://ai-aarti.com/llms-full.txt)

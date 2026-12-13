@@ -17,3 +17,5 @@ For a specific topic, use the most relevant canonical destination:
 - Repository source: [github.com/aartisr/personal-website](https://github.com/aartisr/personal-website)
 
 Avoid linking to temporary preview deployments when a canonical `ai-aarti.com` URL exists.
+
+Canonical website: [ai-aarti.com](https://ai-aarti.com/)
