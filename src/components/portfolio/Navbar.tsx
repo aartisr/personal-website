@@ -1,20 +1,22 @@
-import React, { useState, useEffect } from 'react';
-import { 
-  Sparkles, 
-  Award, 
-  Menu, 
-  X, 
-  ArrowUpRight, 
-  FlaskConical, 
-  BookOpen, 
-  Layers, 
-  MessageSquare, 
+import React, { useEffect, useMemo, useState } from 'react';
+import {
+  ArrowUpRight,
+  BookOpen,
+  ChevronDown,
   ChevronRight,
+  FlaskConical,
   Home,
-  Trophy
+  Layers,
+  Menu,
+  Palette,
+  Pencil,
+  ShieldCheck,
+  Trophy,
+  X,
 } from 'lucide-react';
+import { useTheme } from '../../theme/ThemeProvider';
 
-export type AppViewMode = 'portfolio' | 'projects-page' | 'awards-page' | 'audit';
+export type AppViewMode = 'portfolio' | 'projects-page' | 'awards-page' | 'labs-page' | 'audit' | 'editor';
 
 interface NavbarProps {
   currentView: AppViewMode;
@@ -23,256 +25,261 @@ interface NavbarProps {
   activeSection: string;
   projectCount?: number;
   awardsCount?: number;
+  onViewLabs: () => void;
 }
+
+type NavigationLink = {
+  id: string;
+  label: string;
+  icon: React.ComponentType<{ className?: string }>;
+  badge?: string;
+  action: () => void;
+  isActive: boolean;
+};
 
 export const Navbar: React.FC<NavbarProps> = ({
   currentView,
   onSelectView,
   onNavigateSection,
   activeSection,
-  projectCount = 8,
-  awardsCount = 7,
+  projectCount = 55,
+  awardsCount = 4,
+  onViewLabs,
 }) => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [moreOpen, setMoreOpen] = useState(false);
   const [scrollProgress, setScrollProgress] = useState(0);
+  const { theme, setTheme, themes } = useTheme();
 
-  // Track scroll position for subtle top hairline progress bar
   useEffect(() => {
     const handleScroll = () => {
       const totalScroll = document.documentElement.scrollHeight - window.innerHeight;
-      if (totalScroll > 0) {
-        setScrollProgress((window.scrollY / totalScroll) * 100);
-      }
+      setScrollProgress(totalScroll > 0 ? Math.min(100, (window.scrollY / totalScroll) * 100) : 0);
     };
+
+    handleScroll();
     window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  // Top-level navigation items
-  const navLinks = [
-    { 
-      id: 'home', 
-      label: 'Overview', 
+  const goToSection = (sectionId: string) => {
+    onSelectView('portfolio');
+    onNavigateSection(sectionId);
+    setMobileMenuOpen(false);
+    setMoreOpen(false);
+  };
+
+  const goToOverview = () => {
+    onSelectView('portfolio');
+    setMobileMenuOpen(false);
+    setMoreOpen(false);
+  };
+
+  const primaryLinks = useMemo<NavigationLink[]>(() => [
+    {
+      id: 'home',
+      label: 'Overview',
       icon: Home,
-      action: () => {
-        onSelectView('portfolio');
-        onNavigateSection('hero');
-      },
-      isActive: currentView === 'portfolio' && (activeSection === 'hero' || activeSection === 'research')
+      action: goToOverview,
+      isActive: currentView === 'portfolio' && (activeSection === 'hero' || activeSection === 'research'),
     },
-    { 
-      id: 'projects-page', 
-      label: 'Projects', 
+    {
+      id: 'projects-page',
+      label: 'Projects',
       badge: `${projectCount}`,
       icon: Layers,
-      action: () => onSelectView('projects-page'),
-      isActive: currentView === 'projects-page'
+      action: () => { onSelectView('projects-page'); setMobileMenuOpen(false); },
+      isActive: currentView === 'projects-page',
     },
-    { 
-      id: 'awards-page', 
-      label: 'Honors & Awards', 
+    {
+      id: 'awards-page',
+      label: 'Honors',
       badge: `${awardsCount}`,
       icon: Trophy,
-      action: () => onSelectView('awards-page'),
-      isActive: currentView === 'awards-page'
+      action: () => { onSelectView('awards-page'); setMobileMenuOpen(false); },
+      isActive: currentView === 'awards-page',
     },
-    { 
-      id: 'interactive-labs', 
-      label: 'Live Labs', 
-      badge: 'Interactive', 
+  ], [activeSection, currentView, projectCount, awardsCount]);
+
+  const sectionLinks = useMemo<NavigationLink[]>(() => [
+    {
+      id: 'featured-research',
+      label: 'Featured work',
+      icon: Layers,
+      action: () => goToSection('featured-research'),
+      isActive: currentView === 'portfolio' && activeSection === 'featured-research',
+    },
+    {
+      id: 'projects-index',
+      label: 'Full research index',
       icon: FlaskConical,
-      action: () => {
-        onSelectView('portfolio');
-        onNavigateSection('interactive-labs');
-      },
-      isActive: currentView === 'portfolio' && activeSection === 'interactive-labs'
+      action: () => { onSelectView('projects-page'); setMobileMenuOpen(false); },
+      isActive: currentView === 'projects-page',
     },
-    { 
-      id: 'aether', 
-      label: 'Aether Framework', 
+    {
+      id: 'labs-page',
+      label: 'Live labs',
+      icon: FlaskConical,
+      action: () => { onViewLabs(); setMobileMenuOpen(false); },
+      isActive: currentView === 'labs-page',
+    },
+    {
+      id: 'method',
+      label: 'Method',
       icon: BookOpen,
-      action: () => {
-        onSelectView('portfolio');
-        onNavigateSection('aether');
-      },
-      isActive: currentView === 'portfolio' && activeSection === 'aether'
+      action: () => goToSection('method'),
+      isActive: currentView === 'portfolio' && activeSection === 'method',
     },
-    { 
-      id: 'writing', 
-      label: 'Notes', 
-      icon: MessageSquare,
-      action: () => {
-        onSelectView('portfolio');
-        onNavigateSection('writing');
-      },
-      isActive: currentView === 'portfolio' && activeSection === 'writing'
+  ], [activeSection, currentView, onViewLabs]);
+
+  const utilityLinks = useMemo<NavigationLink[]>(() => [
+    {
+      id: 'editor',
+      label: 'Edit site',
+      icon: Pencil,
+      action: () => { onSelectView('editor'); setMobileMenuOpen(false); setMoreOpen(false); },
+      isActive: currentView === 'editor',
     },
-  ];
+    {
+      id: 'audit',
+      label: 'Site quality',
+      icon: ShieldCheck,
+      action: () => { onSelectView('audit'); setMobileMenuOpen(false); setMoreOpen(false); },
+      isActive: currentView === 'audit',
+    },
+  ], [currentView]);
+
+  const renderLink = (link: NavigationLink, mobile = false) => {
+    const Icon = link.icon;
+    return (
+      <button
+        key={link.id}
+        type="button"
+        onClick={link.action}
+        aria-current={link.isActive ? 'page' : undefined}
+      className={mobile
+          ? `site-nav-link group flex w-full items-center justify-between rounded-2xl px-4 py-3 text-left text-sm font-semibold transition-all ${link.isActive ? 'site-nav-link-active' : ''}`
+          : `site-nav-link group relative flex items-center gap-2 rounded-xl px-3 py-2 text-xs font-bold transition-all ${link.isActive ? 'site-nav-link-active' : ''}`}
+      >
+        <span className="flex items-center gap-2">
+          <Icon className={`shrink-0 ${mobile ? 'h-4 w-4' : 'h-3.5 w-3.5'} ${link.isActive ? 'text-indigo-600' : 'text-slate-400 group-hover:text-indigo-600'}`} />
+          <span>{link.label}</span>
+        </span>
+        {link.badge && (
+          <span className={`rounded-full px-1.5 py-0.5 text-[9px] font-extrabold tracking-wide ${link.isActive ? (mobile ? 'bg-white/15 text-indigo-100' : 'bg-indigo-50 text-indigo-700') : 'bg-slate-200/70 text-slate-500'}`}>
+            {link.badge}
+          </span>
+        )}
+        {mobile && !link.badge && <ChevronRight className={`h-4 w-4 ${link.isActive ? 'text-white/50' : 'text-slate-400'}`} />}
+      </button>
+    );
+  };
 
   return (
-    <header className="sticky top-0 z-50 bg-white/85 backdrop-blur-xl border-b border-slate-200/80 transition-all">
-      {/* Dynamic Scroll Progress Hairline */}
-      <div
-        className="absolute top-0 left-0 h-[2px] bg-gradient-to-r from-indigo-600 via-violet-600 to-indigo-600 transition-all duration-150 ease-out z-50"
-        style={{ width: `${scrollProgress}%` }}
-      />
+    <header className="site-header sticky top-0 z-50 border-b border-slate-200/70 bg-slate-50/90 backdrop-blur-2xl print:hidden">
+      <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-indigo-400/60 to-transparent" aria-hidden="true" />
+      <div className="absolute inset-x-0 bottom-0 h-0.5 bg-slate-200/50" aria-hidden="true">
+        <div className="site-progress-gradient h-full transition-[width] duration-150" style={{ width: `${scrollProgress}%` }} />
+      </div>
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between h-16">
-          {/* Brand & Identity */}
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div className="flex min-h-[4.75rem] items-center justify-between gap-4">
           <button
-            onClick={() => {
-              onSelectView('portfolio');
-              onNavigateSection('hero');
-            }}
-            className="group flex items-center space-x-3 text-left focus:outline-hidden"
+            type="button"
+            onClick={() => goToSection('hero')}
+            className="group flex min-w-0 items-center gap-3 rounded-2xl text-left outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-4"
+            aria-label="Aarti Sri Ravikumar — go to overview"
           >
-            <div className="relative h-9 w-9 rounded-xl bg-slate-900 border border-slate-800 text-white flex items-center justify-center font-bold font-display text-sm shadow-2xs group-hover:scale-105 group-hover:bg-indigo-950 transition-all overflow-hidden">
-              <span className="tracking-tighter">AR</span>
-              <div className="absolute inset-0 bg-gradient-to-tr from-indigo-500/20 to-transparent pointer-events-none" />
-            </div>
-
-            <div>
-              <div className="flex items-center space-x-2">
-                <span className="font-bold text-slate-900 text-sm tracking-tight font-display group-hover:text-indigo-600 transition-colors">
-                  Aarti Sri Ravikumar
-                </span>
-                <span className="hidden sm:inline-flex items-center px-1.5 py-0.5 rounded-md text-[10px] font-semibold bg-slate-100 text-slate-600 border border-slate-200/60">
-                  PCSS-II
-                </span>
-              </div>
-              <p className="text-[11px] text-slate-500 hidden md:flex items-center space-x-1.5">
-                <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
-                <span>Founder & CEO • Research Systems</span>
-              </p>
-            </div>
+            <span className="relative flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden rounded-2xl bg-white shadow-lg shadow-indigo-950/15 transition-transform duration-300 group-hover:-rotate-3 group-hover:scale-105 sm:h-11 sm:w-11">
+              <img src="/ravi-aarti-infinity-logo-small.svg" alt="" width="64" height="64" loading="eager" fetchPriority="high" decoding="async" className="h-full w-full object-contain" />
+            </span>
+            <span className="min-w-0">
+              <span className="flex items-center gap-2">
+                <span className="truncate font-display text-sm font-black tracking-tight text-slate-950 transition-colors group-hover:text-indigo-700 sm:text-base">Aarti Sri Ravikumar</span>
+                <span className="hidden rounded-full border border-indigo-200 bg-indigo-50 px-2 py-0.5 text-[9px] font-black uppercase tracking-[0.14em] text-indigo-700 sm:inline-flex">PCSS-II</span>
+              </span>
+              <span className="mt-0.5 hidden items-center gap-1.5 text-[10px] font-semibold text-slate-500 sm:flex">
+                <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-emerald-500" />
+                Research systems · founder & CEO
+              </span>
+            </span>
           </button>
 
-          {/* Desktop Navigation */}
-          <nav className="hidden xl:flex items-center space-x-1 bg-slate-50/80 p-1 rounded-xl border border-slate-200/60">
-            {navLinks.map((link) => (
-              <button
-                key={link.id}
-                onClick={link.action}
-                className={`relative px-3 py-1.5 text-xs font-semibold rounded-lg transition-all flex items-center space-x-1.5 ${
-                  link.isActive
-                    ? 'bg-white text-slate-900 shadow-2xs font-bold'
-                    : 'text-slate-600 hover:text-slate-900 hover:bg-white/60'
-                }`}
-              >
-                <span>{link.label}</span>
-                {link.badge && (
-                  <span className={`px-1.5 py-0.2 rounded-full text-[9px] font-bold ${
-                    link.isActive 
-                      ? 'bg-indigo-50 text-indigo-700 border border-indigo-200/50' 
-                      : 'bg-slate-200/80 text-slate-600'
-                  }`}>
-                    {link.badge}
-                  </span>
-                )}
-              </button>
-            ))}
+          <nav aria-label="Primary navigation" className="site-primary-nav hidden items-center gap-1 rounded-2xl border p-1.5 shadow-sm xl:flex">
+            {primaryLinks.map((link) => renderLink(link))}
           </nav>
 
-          {/* Right Utilities: View Mode Switcher & Contact */}
-          <div className="flex items-center space-x-2.5">
-            {/* View Mode Toggle: Clean Floating Pill */}
-            <div className="flex items-center bg-slate-100/90 p-0.5 rounded-xl border border-slate-200/80 shadow-2xs">
-              <button
-                onClick={() => onSelectView('portfolio')}
-                className={`flex items-center space-x-1 px-2.5 py-1.5 text-xs font-bold rounded-lg transition-all ${
-                  currentView === 'portfolio' || currentView === 'projects-page' || currentView === 'awards-page'
-                    ? 'bg-white text-indigo-700 shadow-2xs'
-                    : 'text-slate-600 hover:text-slate-900'
-                }`}
-                title="View live portfolio website"
+          <div className="flex items-center gap-2">
+            <div className="relative hidden xl:block">
+              <label htmlFor="theme-picker" className="sr-only">Choose visual theme</label>
+              <Palette className="pointer-events-none absolute left-2.5 top-1/2 z-10 h-3.5 w-3.5 -translate-y-1/2 text-slate-500" aria-hidden="true" />
+              <select
+                id="theme-picker"
+                value={theme}
+                onChange={(event) => setTheme(event.target.value as keyof typeof themes)}
+                title="Choose visual theme"
+                className="h-9 max-w-[8.5rem] appearance-none rounded-xl border border-slate-200 bg-white py-2 pl-8 pr-2 text-[10px] font-bold text-slate-700 shadow-sm outline-none transition-colors focus:border-indigo-400 focus:ring-2 focus:ring-indigo-500/20"
               >
-                <Sparkles className="w-3 h-3 text-indigo-600" />
-                <span className="hidden sm:inline">Portfolio</span>
-              </button>
-
-              <button
-                onClick={() => onSelectView('audit')}
-                className={`flex items-center space-x-1 px-2.5 py-1.5 text-xs font-bold rounded-lg transition-all ${
-                  currentView === 'audit'
-                    ? 'bg-white text-indigo-700 shadow-2xs'
-                    : 'text-slate-600 hover:text-slate-900'
-                }`}
-                title="View formal 10.0 evaluation dossier"
-              >
-                <Award className="w-3 h-3 text-indigo-600" />
-                <span className="hidden sm:inline">Audit Dossier</span>
-              </button>
+                {Object.entries(themes).map(([value, option]) => (
+                  <option key={value} value={value}>{option.label}</option>
+                ))}
+              </select>
             </div>
-
-            {/* Quick Collaboration Trigger */}
-            <button
-              onClick={() => {
-                onSelectView('portfolio');
-                onNavigateSection('contact');
-              }}
-              className="hidden sm:inline-flex items-center px-3.5 py-1.5 text-xs font-bold text-white bg-slate-900 hover:bg-indigo-600 rounded-xl transition-all shadow-2xs active:scale-95"
-            >
-              <span>Contact</span>
-              <ArrowUpRight className="w-3.5 h-3.5 ml-1 text-slate-400 group-hover:text-white" />
+            <button type="button" onClick={() => goToSection('contact')} className="hidden items-center gap-1.5 rounded-xl bg-indigo-600 px-3.5 py-2.5 text-xs font-black text-white shadow-lg shadow-indigo-600/20 transition-all hover:-translate-y-0.5 hover:bg-indigo-700 hover:shadow-indigo-600/30 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-2 xl:inline-flex">
+              Start a conversation <ArrowUpRight className="h-3.5 w-3.5" />
             </button>
-
-            {/* Mobile Hamburger Menu Button */}
-            <button
-              onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="xl:hidden p-2 text-slate-600 hover:text-slate-900 rounded-xl hover:bg-slate-100 transition-colors"
-              aria-label="Toggle Navigation Menu"
-            >
-              {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+            <button type="button" onClick={() => setMobileMenuOpen((open) => !open)} className="rounded-xl border border-slate-200 bg-white p-2.5 text-slate-700 shadow-sm transition-colors hover:border-indigo-200 hover:text-indigo-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 xl:hidden" aria-label={mobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'} aria-expanded={mobileMenuOpen} aria-controls="mobile-navigation">
+              {mobileMenuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
             </button>
           </div>
         </div>
 
-        {/* Mobile Dropdown Menu */}
-        {mobileMenuOpen && (
-          <div className="xl:hidden py-4 border-t border-slate-200/80 space-y-3 animate-in fade-in slide-in-from-top-2 duration-150">
-            <div className="space-y-1">
-              {navLinks.map((link) => {
-                const Icon = link.icon;
-                return (
-                  <button
-                    key={link.id}
-                    onClick={() => {
-                      link.action();
-                      setMobileMenuOpen(false);
-                    }}
-                    className={`w-full flex items-center justify-between px-3.5 py-2.5 text-xs font-semibold rounded-xl transition-colors ${
-                      link.isActive ? 'bg-indigo-50 text-indigo-900 font-bold' : 'text-slate-700 hover:bg-slate-100'
-                    }`}
-                  >
-                    <div className="flex items-center space-x-2.5">
-                      <Icon className="w-4 h-4 text-indigo-600" />
-                      <span>{link.label}</span>
-                    </div>
-                    {link.badge ? (
-                      <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-indigo-100 text-indigo-700 border border-indigo-200">
-                        {link.badge}
-                      </span>
-                    ) : (
-                      <ChevronRight className="w-3.5 h-3.5 text-slate-400" />
-                    )}
-                  </button>
-                );
-              })}
-            </div>
+        <div className="hidden items-center justify-between gap-4 pb-3 xl:flex">
+          <nav aria-label="Portfolio sections" className="site-section-nav flex min-w-0 items-center gap-1 overflow-x-auto rounded-xl p-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+            <span className="px-2 text-[9px] font-black uppercase tracking-[0.18em] text-slate-400">Explore</span>
+            {sectionLinks.map((link) => renderLink(link))}
+          </nav>
+          <div className="relative shrink-0">
+            <button type="button" onClick={() => setMoreOpen((open) => !open)} className={`flex items-center gap-1.5 rounded-xl px-3 py-2 text-xs font-bold transition-colors ${moreOpen || utilityLinks.some((link) => link.isActive) ? 'bg-slate-900 text-white' : 'text-slate-600 hover:bg-white hover:text-slate-950'}`} aria-expanded={moreOpen} aria-haspopup="menu">
+              More <ChevronDown className={`h-3.5 w-3.5 transition-transform ${moreOpen ? 'rotate-180' : ''}`} />
+            </button>
+            {moreOpen && (
+              <div className="absolute right-0 top-full mt-2 w-44 rounded-2xl border border-slate-200 bg-white p-1.5 shadow-xl shadow-slate-900/10" role="menu">
+                {utilityLinks.map((link) => <div key={link.id} role="menuitem">{renderLink(link)}</div>)}
+              </div>
+            )}
+          </div>
+        </div>
 
-            <div className="pt-2 border-t border-slate-100 flex items-center justify-between px-2">
-              <button
-                onClick={() => {
-                  onSelectView('portfolio');
-                  onNavigateSection('contact');
-                  setMobileMenuOpen(false);
-                }}
-                className="w-full py-2.5 bg-slate-900 hover:bg-indigo-600 text-white font-bold text-xs rounded-xl transition-colors text-center"
-              >
-                Initiate Collaboration
+        {mobileMenuOpen && (
+          <div id="mobile-navigation" className="border-t border-slate-200/80 py-4 xl:hidden" role="dialog" aria-label="Navigation menu">
+            <nav aria-label="Mobile navigation" className="space-y-1">
+              <div className="mb-3 rounded-2xl border border-slate-200 bg-white/70 p-3">
+                <label htmlFor="theme-picker-mobile" className="mb-2 flex items-center gap-2 text-[10px] font-black uppercase tracking-[0.16em] text-slate-500">
+                  <Palette className="h-3.5 w-3.5" aria-hidden="true" />
+                  Visual theme
+                </label>
+                <select
+                  id="theme-picker-mobile"
+                  value={theme}
+                  onChange={(event) => setTheme(event.target.value as keyof typeof themes)}
+                  className="w-full rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-xs font-bold text-slate-700 outline-none focus:border-indigo-400 focus:ring-2 focus:ring-indigo-500/20"
+                >
+                  {Object.entries(themes).map(([value, option]) => (
+                    <option key={value} value={value}>{option.label} — {option.description}</option>
+                  ))}
+                </select>
+              </div>
+              {primaryLinks.map((link) => renderLink(link, true))}
+              <div className="my-3 border-t border-slate-200/80 pt-3">
+                <p className="px-4 pb-2 text-[10px] font-black uppercase tracking-[0.18em] text-slate-400">Explore the work</p>
+                {sectionLinks.map((link) => renderLink(link, true))}
+                {utilityLinks.map((link) => renderLink(link, true))}
+              </div>
+              <button type="button" onClick={() => goToSection('contact')} className="mt-3 flex w-full items-center justify-center gap-2 rounded-2xl bg-indigo-600 px-4 py-3 text-sm font-black text-white shadow-lg shadow-indigo-600/20">
+                Start a conversation <ArrowUpRight className="h-4 w-4" />
               </button>
-            </div>
+            </nav>
           </div>
         )}
       </div>

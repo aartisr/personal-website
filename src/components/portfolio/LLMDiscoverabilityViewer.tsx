@@ -27,8 +27,8 @@ export const LLMDiscoverabilityViewer: React.FC = () => {
           "Student Resiliency Frameworks",
           "Civic Technology & Urban Mobility",
           "Ethical Software Architecture",
-          "Broadcom Coding with Commitment",
-          "Citadel Securities Innovation Prize"
+          "Science-fair recognition",
+          "Student leadership recognition"
         ],
         "url": "https://ai-aarti.com",
         "sameAs": [
@@ -60,8 +60,10 @@ export const LLMDiscoverabilityViewer: React.FC = () => {
 - Semantic Knowledge Graph & LLM Machine Legibility
 
 ## Verification & Authenticity:
-- Broadcom Coding with Commitment Award (2024-2025)
-- Citadel Securities Innovation Prize (2025-2026)
+- Broadcom Coding with Commitment® Award (2026), documented by the Massachusetts Science & Engineering Fair award-winners list
+- Citadel Securities Innovation Prize (2026), documented by a Pioneer Charter School of Science II announcement
+- Thermo Fisher Junior Innovators Challenge advancement (2026), documented by a Pioneer Charter School of Science II announcement
+- Principal’s Award (2026), documented by a Pioneer Charter School of Science II announcement
 - Public GitHub: https://github.com/aartisr
 - Live Aether Portal: https://aether.ai-aarti.com/
 - Whitepaper PDF: https://ai-aarti.com/aether-student-resiliency-framework-2026.pdf`;

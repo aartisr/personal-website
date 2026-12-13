@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+Disallow: /api/
+Disallow: /editor
+
+Sitemap: https://ai-aarti.com/sitemap.xml
+

@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Bus, Clock, CloudRain, AlertTriangle, CheckCircle2, TrendingUp, Users, MapPin, Award } from 'lucide-react';
+import { Bus, Clock, CloudRain, AlertTriangle, CheckCircle2, TrendingUp, Users, MapPin } from 'lucide-react';
 
 interface RouteOption {
   id: string;
@@ -66,10 +66,7 @@ export const MBTAInteractiveExplorer: React.FC = () => {
             <span className="px-2.5 py-0.5 rounded-full text-xs font-bold bg-blue-100 text-blue-800 border border-blue-200">
               Interactive Lab • Civic Mobility
             </span>
-            <span className="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-amber-50 text-amber-800 border border-amber-200 flex items-center">
-              <Award className="w-3.5 h-3.5 mr-1 text-amber-600" />
-              Citadel Securities Innovation Prize Research
-            </span>
+            <span className="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-amber-50 text-amber-800 border border-amber-200">Science-fair project context</span>
           </div>
           <h3 className="text-xl sm:text-2xl font-bold text-slate-900 font-display mt-1.5">
             Boston MBTA Transit & Bus Reliability Explorer

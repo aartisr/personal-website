@@ -15,7 +15,7 @@ export const PrintDossier: React.FC<PrintDossierProps> = ({ score, dimensions })
         <div className="flex justify-between items-start">
           <div>
             <h1 className="text-2xl font-bold uppercase tracking-tight">
-              Executive Evaluation Dossier & Rating
+              Site Quality Notes & Evidence Summary
             </h1>
             <p className="text-sm font-semibold text-gray-700">
               Subject: ai-aarti.com (Founder: Aarti Sri Ravikumar)
@@ -25,9 +25,9 @@ export const PrintDossier: React.FC<PrintDossierProps> = ({ score, dimensions })
             </p>
           </div>
           <div className="text-right">
-            <span className="text-xs uppercase font-bold text-gray-500 block">Overall Score</span>
+            <span className="text-xs uppercase font-bold text-gray-500 block">Reference score</span>
             <span className="text-3xl font-black">{score.toFixed(1)} / 10</span>
-            <span className="text-xs font-semibold block text-green-700">Top 1% Tier</span>
+            <span className="text-xs font-semibold block text-green-700">Reviewed dimensions</span>
           </div>
         </div>
       </div>
@@ -35,7 +35,7 @@ export const PrintDossier: React.FC<PrintDossierProps> = ({ score, dimensions })
       {/* Executive Summary */}
       <div className="mb-6">
         <h2 className="text-sm font-bold uppercase border-b border-gray-300 pb-1 mb-2">
-          1. Executive Summary & Assessment
+          1. Executive Summary & Scope
         </h2>
         <p className="text-xs leading-relaxed text-gray-800">
           ai-aarti.com serves as a premier student-led research and civic engineering portfolio. Founded by Aarti Sri Ravikumar, the platform excels by tackling real-world societal friction points—including youth mental resiliency (Aether Framework), public transit equity (Boston MBTA analytics), and municipal climate adaptation. Crucially, the platform demonstrates high ethical maturity with explicit non-clinical safety disclaimers, clear technical writing, and cutting-edge semantic AI discoverability.
@@ -45,7 +45,7 @@ export const PrintDossier: React.FC<PrintDossierProps> = ({ score, dimensions })
       {/* Dimension Breakdown Table */}
       <div className="mb-6">
         <h2 className="text-sm font-bold uppercase border-b border-gray-300 pb-1 mb-2">
-          2. Multi-Dimensional Score Breakdown
+          2. Multi-Dimensional Review Breakdown
         </h2>
         <table className="w-full text-xs text-left border-collapse">
           <thead>
@@ -74,7 +74,7 @@ export const PrintDossier: React.FC<PrintDossierProps> = ({ score, dimensions })
       {/* Flagship Projects */}
       <div className="mb-6">
         <h2 className="text-sm font-bold uppercase border-b border-gray-300 pb-1 mb-2">
-          3. Flagship Initiatives Audited
+          3. Selected Initiatives Reviewed
         </h2>
         <div className="grid grid-cols-2 gap-4">
           {PORTFOLIO_PROJECTS.map((proj) => (
@@ -95,7 +95,7 @@ export const PrintDossier: React.FC<PrintDossierProps> = ({ score, dimensions })
       {/* Recommendations */}
       <div>
         <h2 className="text-sm font-bold uppercase border-b border-gray-300 pb-1 mb-2">
-          4. Recommended Path to 10.0 Perfection
+          4. Recommended Next Steps
         </h2>
         <ul className="text-xs space-y-1 list-disc pl-4 text-gray-800">
           {ROADMAP_RECOMMENDATIONS.map((rec, i) => (
@@ -107,7 +107,7 @@ export const PrintDossier: React.FC<PrintDossierProps> = ({ score, dimensions })
       </div>
 
       <div className="mt-8 pt-3 border-t border-gray-400 text-[10px] text-gray-500 text-center">
-        Report generated from the independent ai-aarti.com Evaluation & Rating Suite • Verified Audit
+        Report generated from the ai-aarti.com quality review tools • Scores are indicative, not independent certification
       </div>
     </div>
   );

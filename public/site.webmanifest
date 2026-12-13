@@ -1,0 +1,10 @@
+{
+  "name": "Aarti Sri Ravikumar — Research Portfolio",
+  "short_name": "Aarti Ravikumar",
+  "description": "Student research, software projects, civic technology, and technical writing by Aarti Sri Ravikumar.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f8fafc",
+  "theme_color": "#0f172a",
+  "icons": [{"src":"/ravi-aarti-infinity-logo-thumb.svg","sizes":"128x128","type":"image/svg+xml","purpose":"any maskable"}]
+}

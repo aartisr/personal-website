@@ -54,7 +54,7 @@ export const SiteHealthAudit: React.FC = () => {
           <div>
             <div className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-100 mb-2">
               <Globe className="w-3.5 h-3.5 mr-1" />
-              Real-Time Infrastructure & Health Audit
+              Real-Time Infrastructure & Site Health Review
             </div>
             <h2 className="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight font-display">
               Live Web Telemetry for ai-aarti.com

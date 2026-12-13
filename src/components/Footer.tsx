@@ -1,15 +1,15 @@
 import React from 'react';
-import { ExternalLink, ShieldCheck, Heart, Award } from 'lucide-react';
+import { ExternalLink, ShieldCheck, Heart } from 'lucide-react';
 
 export const Footer: React.FC = () => {
   return (
-    <footer className="bg-slate-900 text-slate-400 py-12 border-t border-slate-800">
+    <footer className="site-footer py-12 border-t">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 md:grid-cols-12 gap-8 pb-8 border-b border-slate-800">
           {/* Col 1 */}
           <div className="md:col-span-6 space-y-3">
             <div className="flex items-center space-x-2 text-white font-bold text-lg font-display">
-              <Award className="h-5 w-5 text-indigo-400" />
+              <img src="/ravi-aarti-infinity-logo-small.svg" alt="All Inclusive Aarti" width="40" height="40" loading="lazy" decoding="async" className="h-8 w-8 rounded-lg bg-white object-contain" />
               <span>ai-aarti.com Evaluation & Rating Suite</span>
             </div>
             <p className="text-xs text-slate-400 leading-relaxed max-w-md">
@@ -24,7 +24,7 @@ export const Footer: React.FC = () => {
           {/* Col 2 */}
           <div className="md:col-span-3 space-y-2">
             <span className="text-xs font-bold text-white uppercase tracking-wider block">
-              Core Audited Systems
+              Core systems reviewed
             </span>
             <ul className="space-y-1.5 text-xs">
               <li className="hover:text-white transition-colors">• Aether Resiliency Framework</li>
@@ -67,7 +67,7 @@ export const Footer: React.FC = () => {
           <p>© 2026 Evaluation Suite for ai-aarti.com. All audits based on verified public architecture and research benchmarks.</p>
           <div className="flex items-center space-x-1">
             <span>Overall Verdict Rating:</span>
-            <span className="font-bold text-emerald-400 font-display">9.2 / 10 (Outstanding)</span>
+            <span className="font-bold text-emerald-400 font-display">Quality review available</span>
           </div>
         </div>
       </div>

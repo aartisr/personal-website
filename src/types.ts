@@ -59,7 +59,7 @@ export interface PortfolioProject {
   title: string;
   subtitle: string;
   category: 'Civic Tech & Transit' | 'Youth Well-Being & EdTech' | 'Urban Climate & GIS' | 'Machine Legibility & AI' | 'Academic & Mentorship' | 'Open Source Tools';
-  status: 'Live & Operational' | 'Active Research' | 'Framework Spec' | 'Completed';
+  status: 'Live & Operational' | 'Active Research' | 'Repository Evidence' | 'Framework Spec' | 'Completed';
   year: string;
   summary: string;
   problemStatement?: string;
@@ -100,6 +100,7 @@ export interface HonorAward {
   description: string;
   criteria?: string;
   evidenceLink?: string;
+  evidenceLabel?: string;
   citation: string;
   featured?: boolean;
 }

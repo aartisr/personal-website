@@ -47,6 +47,7 @@ export const AwardsPage: React.FC<AwardsPageProps> = ({
     description: '',
     criteria: '',
     citation: '',
+    evidenceLink: '',
     featured: false
   });
 
@@ -72,7 +73,7 @@ export const AwardsPage: React.FC<AwardsPageProps> = ({
 
   const handleCreateAward = (e: React.FormEvent) => {
     e.preventDefault();
-    if (!newForm.title || !newForm.organization) return;
+    if (!newForm.title || !newForm.organization || !newForm.description || !newForm.citation || !newForm.evidenceLink) return;
 
     const created: HonorAward = {
       id: newForm.title.toLowerCase().replace(/[^a-z0-9]+/g, '-'),
@@ -83,8 +84,10 @@ export const AwardsPage: React.FC<AwardsPageProps> = ({
       level: newForm.level as any || 'National / Industry',
       badgeColor: newForm.badgeColor || 'bg-amber-100 text-amber-900 border-amber-300',
       description: newForm.description || '',
-      criteria: newForm.criteria || 'Evaluated on empirical rigor, problem translation, and technical depth.',
-      citation: newForm.citation || `Awarded for exemplary innovation in computer science and civic software.`,
+      criteria: newForm.criteria,
+      evidenceLink: newForm.evidenceLink,
+      evidenceLabel: 'Public evidence source',
+      citation: newForm.citation,
       featured: newForm.featured
     };
 
@@ -99,7 +102,8 @@ export const AwardsPage: React.FC<AwardsPageProps> = ({
       badgeColor: 'bg-amber-100 text-amber-900 border-amber-300',
       description: '',
       criteria: '',
-      citation: ''
+      citation: '',
+      evidenceLink: ''
     });
   };
 
@@ -120,20 +124,20 @@ export const AwardsPage: React.FC<AwardsPageProps> = ({
             <div>
               <div className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-amber-50 text-amber-800 border border-amber-200 mb-2">
                 <Trophy className="w-3.5 h-3.5 mr-1 text-amber-600" />
-                Verified Academic & Civic Distinction Registry
+                Verified academic & civic distinction registry
               </div>
               <h1 className="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight font-display">
                 Honors & Civic Leadership Registry
               </h1>
               <p className="mt-1 text-sm text-slate-600 max-w-2xl">
-                A verified, chronological record of competitive awards, research prizes, computer science fellowships, and community service recognitions earned by Aarti Sri Ravikumar.
+                A documented, chronological record of competitive awards, research prizes, computer science fellowships, and community service recognitions earned by Aarti Sri Ravikumar.
               </p>
             </div>
 
-            <div className="flex items-center space-x-3 shrink-0">
+            <div className="flex w-full items-center space-x-3 sm:w-auto sm:shrink-0">
               <button
                 onClick={() => setIsAddModalOpen(true)}
-                className="inline-flex items-center px-4 py-2 text-xs font-bold text-white bg-slate-900 hover:bg-amber-700 rounded-xl transition-all shadow-2xs"
+                className="inline-flex w-full items-center justify-center px-4 py-2 text-xs font-bold text-white bg-slate-900 hover:bg-amber-700 rounded-xl transition-all shadow-2xs sm:w-auto"
               >
                 <Plus className="w-3.5 h-3.5 mr-1.5" />
                 <span>Register New Honor / Award</span>
@@ -161,7 +165,7 @@ export const AwardsPage: React.FC<AwardsPageProps> = ({
             <p className="text-2xl font-bold text-slate-900 font-display mt-1">
               {awards.filter((a) => a.level === 'National / Industry').length}
             </p>
-            <p className="text-[11px] text-indigo-600 font-medium mt-0.5">Citadel & Broadcom</p>
+            <p className="text-[11px] text-indigo-600 font-medium mt-0.5">Documented entries</p>
           </div>
 
           <div className="bg-white p-4 rounded-2xl border border-slate-200/90 shadow-2xs">
@@ -172,7 +176,7 @@ export const AwardsPage: React.FC<AwardsPageProps> = ({
             <p className="text-2xl font-bold text-slate-900 font-display mt-1">
               {awards.filter((a) => a.category === 'Science & Engineering Fair').length}
             </p>
-            <p className="text-[11px] text-emerald-600 font-medium mt-0.5">MSEF Regional Finalist</p>
+            <p className="text-[11px] text-emerald-600 font-medium mt-0.5">Fair records</p>
           </div>
 
           <div className="bg-white p-4 rounded-2xl border border-slate-200/90 shadow-2xs">
@@ -336,6 +340,11 @@ export const AwardsPage: React.FC<AwardsPageProps> = ({
                     {award.criteria}
                   </div>
                 )}
+                {award.evidenceLink && (
+                  <a href={award.evidenceLink} target="_blank" rel="noopener noreferrer" className="inline-flex text-[11px] font-bold text-indigo-700 hover:text-indigo-900">
+                    {award.evidenceLabel || 'Open public evidence'} ↗
+                  </a>
+                )}
               </div>
 
               {/* Official Citation Block */}
@@ -491,6 +500,19 @@ export const AwardsPage: React.FC<AwardsPageProps> = ({
                     onChange={(e) => setNewForm({ ...newForm, citation: e.target.value })}
                     className="w-full px-3 py-2 text-xs rounded-xl border border-slate-300 focus:border-amber-600 outline-hidden"
                   />
+                </div>
+
+                <div>
+                  <label className="font-bold text-slate-900 block mb-1">Public Evidence URL *</label>
+                  <input
+                    type="url"
+                    required
+                    placeholder="https://official-organizer-or-school-source.example/"
+                    value={newForm.evidenceLink}
+                    onChange={(e) => setNewForm({ ...newForm, evidenceLink: e.target.value })}
+                    className="w-full px-3 py-2 text-xs rounded-xl border border-slate-300 focus:border-amber-600 outline-hidden"
+                  />
+                  <p className="mt-1 text-[11px] text-slate-500">Only add an honor when the exact title, issuer, and result can be checked publicly.</p>
                 </div>
 
                 <div className="flex items-center justify-end space-x-3 pt-3 border-t border-slate-100">

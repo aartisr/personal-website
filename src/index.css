@@ -1,19 +1,438 @@
 @import "tailwindcss";
 
+:root {
+  --theme-page: #f8fafc;
+  --theme-surface: #ffffff;
+  --theme-surface-muted: #f1f5f9;
+  --theme-surface-strong: #0f172a;
+  --theme-text: #0f172a;
+  --theme-text-muted: #475569;
+  --theme-text-on-strong: #ffffff;
+  --theme-text-muted-on-strong: #cbd5e1;
+  --theme-body-leading: 1.6;
+  --theme-heading-leading: 1.12;
+  --theme-content-measure: 70ch;
+  --theme-border: #e2e8f0;
+  --theme-accent: #4f46e5;
+  --theme-accent-hover: #4338ca;
+  --theme-accent-soft: #eef2ff;
+  --theme-text-on-accent: #ffffff;
+  --theme-accent-on-dark: #a5b4fc;
+  --theme-positive: #047857;
+  --theme-positive-soft: #ecfdf5;
+  --theme-warning: #a16207;
+  --theme-warning-soft: #fefce8;
+  --theme-info: #1d4ed8;
+  --theme-info-soft: #eff6ff;
+  --theme-violet: #6d28d9;
+  --theme-violet-soft: #f5f3ff;
+  --theme-danger: #be123c;
+  --theme-danger-soft: #fff1f2;
+  --theme-focus: #6366f1;
+  --theme-footer: #0f172a;
+  --theme-footer-text: #94a3b8;
+  --theme-footer-positive: #34d399;
+  --theme-positive-on-dark: #6ee7b7;
+  --theme-warning-on-dark: #fcd34d;
+  --theme-info-on-dark: #93c5fd;
+  --theme-violet-on-dark: #c4b5fd;
+  --theme-danger-on-dark: #fda4af;
+  --theme-heading-font: 'Outfit', sans-serif;
+  --theme-body-font: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
 @layer base {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  html {
+    min-width: 320px;
+    overflow-x: hidden;
+    scroll-behavior: smooth;
+  }
+
   body {
-    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-    color: #0f172a;
-    background-color: #f8fafc;
+    min-width: 320px;
+    min-height: 100vh;
+    overflow-x: hidden;
+    font-family: var(--theme-body-font);
+    line-height: var(--theme-body-leading);
+    color: var(--theme-text);
+    background-color: var(--theme-page);
     -webkit-font-smoothing: antialiased;
   }
 
+  #root {
+    min-height: 100vh;
+    width: 100%;
+    overflow-x: clip;
+  }
+
+  img,
+  svg,
+  video,
+  canvas {
+    max-width: 100%;
+  }
+
+  button,
+  input,
+  select,
+  textarea {
+    font: inherit;
+  }
+
+  button,
+  a {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--theme-focus);
+    outline-offset: 3px;
+  }
+
   h1, h2, h3, h4, h5, h6 {
-    font-family: 'Outfit', sans-serif;
+    font-family: var(--theme-heading-font);
+    line-height: var(--theme-heading-leading);
+    text-wrap: balance;
+  }
+
+  p,
+  li {
+    overflow-wrap: anywhere;
+    text-wrap: pretty;
+  }
+
+  a {
+    text-underline-offset: 0.18em;
+    text-decoration-thickness: 0.08em;
   }
 
   code, pre, .font-mono {
     font-family: 'JetBrains Mono', monospace;
+  }
+}
+
+@layer components {
+  .site-shell {
+    color: var(--theme-text);
+    background: var(--theme-page);
+    accent-color: var(--theme-accent);
+  }
+
+  .skip-link {
+    position: fixed;
+    z-index: 100;
+    top: 0.75rem;
+    left: 1rem;
+    transform: translateY(-180%);
+    border-radius: 0.75rem;
+    background: var(--theme-surface-strong);
+    color: var(--theme-text-on-strong);
+    padding: 0.7rem 1rem;
+    font-size: 0.8rem;
+    font-weight: 800;
+    box-shadow: 0 8px 20px rgb(15 23 42 / 18%);
+    transition: transform 160ms ease;
+  }
+
+  .skip-link:focus {
+    transform: translateY(0);
+  }
+
+  /* Calm reading defaults: preserve hierarchy while reducing competing chrome. */
+  .cognitive-calm .shadow-2xl,
+  .cognitive-calm .shadow-xl,
+  .cognitive-calm .shadow-lg {
+    box-shadow: 0 10px 26px rgb(15 23 42 / 10%) !important;
+  }
+
+  .cognitive-calm .site-hero > .absolute {
+    opacity: 0.45;
+  }
+
+  .cognitive-calm section {
+    scroll-margin-top: 7rem;
+  }
+
+  .cognitive-calm :is(button, a, input, select, textarea):focus-visible {
+    outline: 3px solid var(--theme-focus);
+    outline-offset: 3px;
+  }
+
+  .site-header {
+    background-color: color-mix(in srgb, var(--theme-page) 94%, var(--theme-surface-strong)) !important;
+    border-color: var(--theme-border) !important;
+  }
+
+  .site-primary-nav {
+    background: color-mix(in srgb, var(--theme-surface-muted) 82%, var(--theme-page)) !important;
+    border-color: color-mix(in srgb, var(--theme-text) 18%, var(--theme-border)) !important;
+  }
+
+  .site-section-nav {
+    background: color-mix(in srgb, var(--theme-surface-muted) 90%, var(--theme-page)) !important;
+    border: 1px solid var(--theme-border);
+  }
+
+  .site-nav-link {
+    color: var(--theme-text-muted) !important;
+  }
+
+  .site-nav-link:hover:not(.site-nav-link-active) {
+    color: var(--theme-text) !important;
+    background: color-mix(in srgb, var(--theme-surface) 72%, var(--theme-accent-soft)) !important;
+  }
+
+  .site-nav-link-active {
+    color: var(--theme-text-on-accent) !important;
+    background: var(--theme-accent) !important;
+    box-shadow: 0 3px 10px color-mix(in srgb, var(--theme-accent) 28%, transparent), inset 0 0 0 1px color-mix(in srgb, white 28%, transparent);
+  }
+
+  .site-nav-link-active svg,
+  .site-nav-link-active .text-indigo-600,
+  .site-nav-link-active .text-indigo-400 {
+    color: var(--theme-text-on-accent) !important;
+  }
+
+  .site-surface {
+    color: var(--theme-text);
+    background: var(--theme-surface);
+    border-color: var(--theme-border);
+  }
+
+  .site-hero {
+    background: linear-gradient(
+      to bottom,
+      var(--theme-surface),
+      color-mix(in srgb, var(--theme-accent-soft) 35%, var(--theme-surface)),
+      var(--theme-surface)
+    );
+  }
+
+  .site-light-section {
+    background: linear-gradient(
+      to bottom,
+      var(--theme-surface-muted),
+      color-mix(in srgb, var(--theme-accent-soft) 30%, var(--theme-surface)),
+      var(--theme-surface)
+    );
+  }
+
+  .site-dark-gradient {
+    background: linear-gradient(110deg, var(--theme-surface-strong), var(--theme-footer));
+  }
+
+  .site-accent-gradient {
+    background: linear-gradient(90deg, var(--theme-accent), var(--theme-accent-hover));
+    color: var(--theme-text-on-accent);
+  }
+
+  .site-progress-gradient {
+    background: linear-gradient(90deg, var(--theme-accent), var(--theme-violet), var(--theme-info));
+  }
+
+  .site-gradient-text {
+    background-image: linear-gradient(90deg, var(--theme-accent), var(--theme-accent-hover));
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+  }
+
+  .site-footer {
+    color: var(--theme-footer-text);
+    background: var(--theme-footer);
+    border-color: var(--theme-border);
+  }
+
+  /* Keep the existing Tailwind layout vocabulary while making the visual
+     system centrally switchable from the theme provider. */
+  .site-shell .bg-white { background-color: var(--theme-surface) !important; }
+  .site-shell .bg-white\/55 { background-color: color-mix(in srgb, var(--theme-surface) 55%, transparent) !important; }
+  .site-shell .bg-white\/70 { background-color: color-mix(in srgb, var(--theme-surface) 70%, transparent) !important; }
+  .site-shell .bg-white\/80 { background-color: color-mix(in srgb, var(--theme-surface) 80%, transparent) !important; }
+  .site-shell .bg-white\/90 { background-color: color-mix(in srgb, var(--theme-surface) 90%, transparent) !important; }
+  .site-shell .bg-white\/95 { background-color: color-mix(in srgb, var(--theme-surface) 95%, transparent) !important; }
+  .site-shell .bg-slate-50,
+  .site-shell .bg-slate-100,
+  .site-shell .bg-slate-200,
+  .site-shell .bg-slate-300,
+  .site-shell .bg-gray-100 { background-color: var(--theme-surface-muted) !important; }
+  .site-shell .bg-slate-50\/50,
+  .site-shell .bg-slate-50\/60,
+  .site-shell .bg-slate-50\/70,
+  .site-shell .bg-slate-50\/80 { background-color: color-mix(in srgb, var(--theme-surface-muted) 78%, transparent) !important; }
+  .site-shell .bg-slate-50\/90 { background-color: color-mix(in srgb, var(--theme-surface) 90%, transparent) !important; }
+  .site-shell .bg-slate-200\/50,
+  .site-shell .bg-slate-200\/70 { background-color: color-mix(in srgb, var(--theme-surface-muted) 82%, transparent) !important; }
+  .site-shell .bg-slate-100\/70 { background-color: color-mix(in srgb, var(--theme-surface-muted) 82%, transparent) !important; }
+  .site-shell .bg-slate-800,
+  .site-shell .bg-slate-900,
+  .site-shell .bg-slate-950 { background-color: var(--theme-surface-strong) !important; }
+  .site-shell .text-slate-950,
+  .site-shell .text-slate-900 { color: var(--theme-text) !important; }
+  .site-shell .text-slate-700,
+  .site-shell .text-slate-600,
+  .site-shell .text-slate-500,
+  .site-shell .text-slate-400,
+  .site-shell .text-slate-300 { color: var(--theme-text-muted) !important; }
+  .site-shell .border-slate-200,
+  .site-shell .border-slate-300,
+  .site-shell .border-slate-100 { border-color: var(--theme-border) !important; }
+  .site-shell .bg-indigo-500,
+  .site-shell .bg-indigo-600,
+  .site-shell .bg-indigo-700 { background-color: var(--theme-accent) !important; }
+  .site-shell .hover\:bg-indigo-700:hover { background-color: var(--theme-accent-hover) !important; }
+  .site-shell .text-indigo-600,
+  .site-shell .text-indigo-700,
+  .site-shell .text-indigo-800,
+  .site-shell .text-indigo-900,
+  .site-shell .text-indigo-950,
+  .site-shell .text-indigo-900\/80 { color: var(--theme-accent) !important; }
+  .site-shell .bg-indigo-50,
+  .site-shell .bg-indigo-100,
+  .site-shell .bg-indigo-50\/40,
+  .site-shell .bg-indigo-50\/50,
+  .site-shell .bg-indigo-50\/60 { background-color: var(--theme-accent-soft) !important; }
+  .site-shell .border-indigo-100,
+  .site-shell .border-indigo-200 { border-color: color-mix(in srgb, var(--theme-accent) 28%, var(--theme-border)) !important; }
+
+  .site-shell .bg-emerald-50,
+  .site-shell .bg-emerald-100,
+  .site-shell .bg-emerald-50\/40,
+  .site-shell .bg-emerald-50\/60 { background-color: var(--theme-positive-soft) !important; }
+  .site-shell .bg-amber-50,
+  .site-shell .bg-amber-100,
+  .site-shell .bg-amber-50\/50,
+  .site-shell .bg-amber-50\/60,
+  .site-shell .bg-amber-50\/70 { background-color: var(--theme-warning-soft) !important; }
+  .site-shell .bg-blue-50,
+  .site-shell .bg-blue-100 { background-color: var(--theme-info-soft) !important; }
+  .site-shell .bg-cyan-50 { background-color: var(--theme-info-soft) !important; }
+  .site-shell .bg-violet-50,
+  .site-shell .bg-violet-100 { background-color: var(--theme-violet-soft) !important; }
+  .site-shell .bg-rose-50 { background-color: var(--theme-danger-soft) !important; }
+
+  .site-shell .text-emerald-900,
+  .site-shell .text-emerald-800,
+  .site-shell .text-emerald-700,
+  .site-shell .text-emerald-600,
+  .site-shell .text-emerald-500,
+  .site-shell .text-emerald-400 { color: var(--theme-positive) !important; }
+  .site-shell .text-amber-950,
+  .site-shell .text-amber-900,
+  .site-shell .text-amber-800,
+  .site-shell .text-amber-700,
+  .site-shell .text-amber-600,
+  .site-shell .text-amber-500,
+  .site-shell .text-amber-400,
+  .site-shell .text-amber-300 { color: var(--theme-warning) !important; }
+  .site-shell .text-blue-800,
+  .site-shell .text-blue-700,
+  .site-shell .text-blue-600,
+  .site-shell .text-blue-400 { color: var(--theme-info) !important; }
+  .site-shell .text-violet-800,
+  .site-shell .text-violet-700,
+  .site-shell .text-purple-600 { color: var(--theme-violet) !important; }
+  .site-shell .text-rose-800,
+  .site-shell .text-rose-700,
+  .site-shell .text-rose-600,
+  .site-shell .text-rose-500 { color: var(--theme-danger) !important; }
+  .site-shell .text-cyan-800 { color: var(--theme-info) !important; }
+  .site-shell .text-gray-500,
+  .site-shell .text-gray-600,
+  .site-shell .text-gray-700 { color: var(--theme-text-muted) !important; }
+
+  /* Secondary content must remain readable on every dark/strong surface.
+     Components can keep using the existing Tailwind text classes; the
+     semantic context selects the correct theme token here. */
+  .site-shell .bg-slate-800 .text-slate-300,
+  .site-shell .bg-slate-800 .text-slate-400,
+  .site-shell .bg-slate-800 .text-slate-500,
+  .site-shell .bg-slate-900 .text-slate-300,
+  .site-shell .bg-slate-900 .text-slate-400,
+  .site-shell .bg-slate-900 .text-slate-500,
+  .site-shell .bg-slate-950 .text-slate-300,
+  .site-shell .bg-slate-950 .text-slate-400,
+  .site-shell .bg-slate-950 .text-slate-500,
+  .site-shell .bg-indigo-900 .text-slate-300,
+  .site-shell .bg-indigo-900 .text-slate-400,
+  .site-shell .bg-indigo-900 .text-slate-500 { color: var(--theme-text-muted-on-strong) !important; }
+
+  .site-shell .bg-slate-800 .text-white,
+  .site-shell .bg-slate-900 .text-white,
+  .site-shell .bg-slate-950 .text-white,
+  .site-shell .bg-indigo-900 .text-white { color: var(--theme-text-on-strong) !important; }
+
+  .site-shell .site-dark-gradient .text-slate-300,
+  .site-shell .site-dark-gradient .text-slate-400,
+  .site-shell .site-dark-gradient .text-slate-500 { color: var(--theme-text-muted-on-strong) !important; }
+
+  .site-shell .bg-emerald-600,
+  .site-shell .bg-emerald-500 { background-color: var(--theme-positive) !important; }
+  .site-shell .bg-amber-600,
+  .site-shell .bg-amber-700 { background-color: var(--theme-warning) !important; }
+  .site-shell .bg-blue-600 { background-color: var(--theme-info) !important; }
+  .site-shell .bg-rose-500 { background-color: var(--theme-danger) !important; }
+  .site-shell .bg-indigo-900 { background-color: var(--theme-surface-strong) !important; }
+
+  .site-shell .bg-slate-900 .text-emerald-400,
+  .site-shell .bg-slate-950 .text-emerald-400,
+  .site-shell .bg-indigo-900 .text-emerald-400 { color: var(--theme-positive-on-dark) !important; }
+  .site-shell .bg-slate-900 .text-amber-300,
+  .site-shell .bg-slate-950 .text-amber-300,
+  .site-shell .bg-indigo-900 .text-amber-300 { color: var(--theme-warning-on-dark) !important; }
+  .site-shell .bg-slate-900 .text-blue-400,
+  .site-shell .bg-slate-950 .text-blue-400 { color: var(--theme-info-on-dark) !important; }
+  .site-shell .bg-slate-900 .text-violet-700,
+  .site-shell .bg-slate-950 .text-violet-700 { color: var(--theme-violet-on-dark) !important; }
+  .site-shell .bg-slate-900 .text-indigo-100,
+  .site-shell .bg-slate-950 .text-indigo-100,
+  .site-shell .bg-indigo-900 .text-indigo-100,
+  .site-shell .bg-slate-900 .text-indigo-200,
+  .site-shell .bg-slate-950 .text-indigo-200,
+  .site-shell .bg-indigo-900 .text-indigo-200,
+  .site-shell .bg-slate-900 .text-indigo-300,
+  .site-shell .bg-slate-950 .text-indigo-300,
+  .site-shell .bg-indigo-900 .text-indigo-300,
+  .site-shell .bg-slate-900 .text-indigo-400,
+  .site-shell .bg-slate-950 .text-indigo-400,
+  .site-shell .bg-indigo-900 .text-indigo-400 { color: var(--theme-accent-on-dark) !important; }
+
+  .site-footer .text-slate-400,
+  .site-footer .text-slate-300,
+  .site-footer .text-emerald-400 { color: var(--theme-footer-text) !important; }
+  .site-footer .text-emerald-400 { color: var(--theme-footer-positive) !important; }
+
+  .site-shell .bg-indigo-500.text-white,
+  .site-shell .bg-indigo-600.text-white,
+  .site-shell .bg-indigo-700.text-white,
+  .site-shell .bg-emerald-600.text-white,
+  .site-shell .bg-blue-600.text-white,
+  .site-shell .bg-amber-600.text-white { color: var(--theme-text-on-accent) !important; }
+  .site-shell .bg-white.text-white { color: var(--theme-text) !important; }
+  [data-theme='observatory'] .site-shell .border-slate-800 { border-color: var(--theme-border) !important; }
+}
+
+@media (max-width: 639px) {
+  section {
+    scroll-margin-top: 5.5rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
   }
 }
 

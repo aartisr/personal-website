@@ -5,61 +5,86 @@
 
 import React, { useState, useMemo, useEffect } from 'react';
 import { BASELINE_DIMENSIONS } from './data/auditData';
-import { PORTFOLIO_PROJECTS_LIST, HONORS_LIST } from './data/portfolioData';
+import { HONORS_LIST } from './data/portfolioData';
+import { MAIN_BRANCH_PROJECTS } from './data/mainBranchProjects';
 import { DimensionScore, PortfolioProject, HonorAward } from './types';
 
 // Portfolio Components
 import { Navbar, AppViewMode } from './components/portfolio/Navbar';
-import { HeroSection } from './components/portfolio/HeroSection';
-import { ResearchAgendaSection } from './components/portfolio/ResearchAgendaSection';
-import { InteractiveLabsHub } from './components/portfolio/InteractiveLabsHub';
-import { AetherFrameworkSection } from './components/portfolio/AetherFrameworkSection';
-import { MethodologySection } from './components/portfolio/MethodologySection';
-import { HonorsServiceSection } from './components/portfolio/HonorsServiceSection';
-import { AcademicJourneySection } from './components/portfolio/AcademicJourneySection';
-import { BlogSection } from './components/portfolio/BlogSection';
-import { Web3ProofSection } from './components/portfolio/Web3ProofSection';
-import { CollaborateSection } from './components/portfolio/CollaborateSection';
-import { FAQSection } from './components/portfolio/FAQSection';
-import { PortfolioFooter } from './components/portfolio/PortfolioFooter';
-
-// Dedicated New Pages
-import { ProjectsPage } from './components/portfolio/ProjectsPage';
-import { AwardsPage } from './components/portfolio/AwardsPage';
-
-// Audit Dossier Components
-import { Header as AuditHeader } from './components/Header';
-import { RatingHero } from './components/RatingHero';
-import { ScorecardMatrix } from './components/ScorecardMatrix';
-import { ProjectDeepDive } from './components/ProjectDeepDive';
-import { InteractiveScoreCustomizer } from './components/InteractiveScoreCustomizer';
-import { AIReviewGenerator } from './components/AIReviewGenerator';
-import { SiteHealthAudit } from './components/SiteHealthAudit';
-import { ActionableRoadmap } from './components/ActionableRoadmap';
-import { Footer as AuditFooter } from './components/Footer';
 import { PrintDossier } from './components/PrintDossier';
+import { PuckEditorPage, PuckPageRenderer, type PuckPageId, type PuckRuntime } from './puck/puck-pages';
+import { loadPageData } from './puck/storage';
 
 export default function App() {
-  const [viewMode, setViewMode] = useState<AppViewMode>('portfolio');
+  const routeToView = (pathname: string): AppViewMode => {
+    if (pathname === '/projects') return 'projects-page';
+    if (pathname === '/honors') return 'awards-page';
+    if (pathname === '/labs') return 'labs-page';
+    if (pathname === '/site-quality') return 'audit';
+    return 'portfolio';
+  };
+  const [viewMode, setViewModeState] = useState<AppViewMode>(() => routeToView(window.location.pathname));
   const [activeSection, setActiveSection] = useState<string>('hero');
   const [selectedLabTab, setSelectedLabTab] = useState<string>('aether-lab');
 
-  // Dynamic state for projects and awards with localStorage persistence
-  const [projects, setProjects] = useState<PortfolioProject[]>(() => {
-    try {
-      const saved = localStorage.getItem('ai_aarti_custom_projects');
-      if (saved) {
-        const parsed = JSON.parse(saved);
-        // Merge with default list avoiding duplicates
-        const existingIds = new Set(PORTFOLIO_PROJECTS_LIST.map((p) => p.id));
-        const customOnly = parsed.filter((p: PortfolioProject) => !existingIds.has(p.id));
-        return [...PORTFOLIO_PROJECTS_LIST, ...customOnly];
-      }
-    } catch (e) {
-      console.error('Failed to load custom projects from storage', e);
+  const viewToRoute: Record<AppViewMode, string> = {
+    portfolio: '/',
+    'projects-page': '/projects',
+    'awards-page': '/honors',
+    'labs-page': '/labs',
+    audit: '/site-quality',
+    editor: '/editor',
+  };
+  const setViewMode = (nextView: AppViewMode) => {
+    setViewModeState(nextView);
+    const nextRoute = viewToRoute[nextView];
+    if (window.location.pathname !== nextRoute) {
+      window.history.pushState({ view: nextView }, '', nextRoute);
     }
-    return PORTFOLIO_PROJECTS_LIST;
-  });
+  };
+
+  useEffect(() => {
+    const handlePopState = () => setViewModeState(routeToView(window.location.pathname));
+    window.addEventListener('popstate', handlePopState);
+    return () => window.removeEventListener('popstate', handlePopState);
+  }, []);
+
+  useEffect(() => {
+    const pageMeta: Record<AppViewMode, { title: string; description: string }> = {
+      portfolio: {
+        title: 'Aarti Sri Ravikumar | Student Researcher & Civic Technology Portfolio',
+        description: 'Aarti Sri Ravikumar’s public research portfolio: student-built software, resilient learning systems, civic technology, climate research, technical writing, and GitHub-backed project evidence.',
+      },
+      'projects-page': {
+        title: 'Research Projects | Aarti Sri Ravikumar',
+        description: 'Explore Aarti Sri Ravikumar’s evidence-led software projects across student well-being, MBTA transit, climate resilience, AI legibility, GIS, and privacy.',
+      },
+      'awards-page': {
+        title: 'Honors & Service | Aarti Sri Ravikumar',
+        description: 'Recognition, service, academic milestones, and community contributions from student researcher Aarti Sri Ravikumar.',
+      },
+      'labs-page': {
+        title: 'Interactive Research Labs | Aarti Sri Ravikumar',
+        description: 'Interactive demonstrations for Aether student resiliency, Boston MBTA transit analysis, urban climate resilience, and machine discoverability research.',
+      },
+      audit: {
+        title: 'Site Quality & Methodology | ai-aarti.com',
+        description: 'Transparent site quality, accessibility, technical, and discoverability methodology for ai-aarti.com.',
+      },
+      editor: {
+        title: 'Site Editor | ai-aarti.com',
+        description: 'Local content editor for ai-aarti.com.',
+      },
+    };
+    document.title = pageMeta[viewMode].title;
+    const description = document.querySelector<HTMLMetaElement>('meta[name="description"]');
+    description?.setAttribute('content', pageMeta[viewMode].description);
+    const canonical = document.querySelector<HTMLLinkElement>('link[rel="canonical"]');
+    canonical?.setAttribute('href', `https://ai-aarti.com${viewToRoute[viewMode]}`);
+  }, [viewMode]);
+
+  // Dynamic state for projects and awards with localStorage persistence
+  const [projects, setProjects] = useState<PortfolioProject[]>(MAIN_BRANCH_PROJECTS);
 
   const [awards, setAwards] = useState<HonorAward[]>(() => {
     try {
@@ -225,165 +250,63 @@ export default function App() {
 
   const handleOpenLab = (labId: string) => {
     setSelectedLabTab(labId);
-    setViewMode('portfolio');
-    handleNavigateSection('interactive-labs');
+    setViewMode('labs-page');
   };
 
   const handlePrint = () => {
     window.print();
   };
 
+  const getPuckData = (page: PuckPageId) => loadPageData(page);
+
+  const puckRuntime: PuckRuntime = {
+    projects,
+    awards,
+    dimensions,
+    calculatedScore: currentOverallScore,
+    activeLabTab: selectedLabTab,
+    onSelectLab: handleOpenLab,
+    onAddProject: handleAddProject,
+    onAddAward: handleAddAward,
+    onNavigateHome: () => setViewMode('portfolio'),
+    onNavigateSection: handleNavigateSection,
+    onViewProjects: () => setViewMode('projects-page'),
+    onViewAwards: () => setViewMode('awards-page'),
+    onViewLabs: () => setViewMode('labs-page'),
+    onOpenAudit: () => setViewMode('audit'),
+    onScoresChange: setDimensions,
+    onResetScores: () => setDimensions(rampedDimensions),
+    onPrint: handlePrint,
+  };
+
   return (
-    <div className="min-h-screen bg-slate-50 text-slate-900 flex flex-col selection:bg-indigo-500 selection:text-white font-sans">
+    <div className="site-shell cognitive-calm min-h-screen flex flex-col font-sans">
       {/* Printable Report View (Visible only during window.print()) */}
       <PrintDossier score={currentOverallScore} dimensions={dimensions} />
 
       {/* Screen Interactive Application (Hidden during print) */}
       <div className="flex-1 flex flex-col print:hidden">
+        <a href="#main-content" className="skip-link">Skip to main content</a>
         {/* Navigation Bar with View & Page Switcher */}
         <Navbar
           currentView={viewMode}
           onSelectView={setViewMode}
           onNavigateSection={handleNavigateSection}
           activeSection={activeSection}
-          projectCount={projects.length}
+          projectCount={MAIN_BRANCH_PROJECTS.length}
           awardsCount={awards.length}
+          onViewLabs={puckRuntime.onViewLabs}
         />
 
-        <main className="flex-1">
-          {viewMode === 'portfolio' && (
-            /* ================= 10/10 CURATED HOME PORTFOLIO ================= */
-            <div className="animate-in fade-in duration-200">
-              {/* Hero Section */}
-              <HeroSection onNavigateSection={handleNavigateSection} />
-
-              {/* Research Agenda & Core Pillars */}
-              <ResearchAgendaSection 
-                projects={projects}
-                onSelectLab={handleOpenLab}
-                onViewAllProjects={() => setViewMode('projects-page')}
-              />
-
-              {/* Live Interactive Labs Hub (4 Sandboxes) */}
-              <InteractiveLabsHub
-                activeLabTab={selectedLabTab}
-                onTabChange={setSelectedLabTab}
-              />
-
-              {/* Aether Framework Deep Dive */}
-              <AetherFrameworkSection onOpenLab={() => handleOpenLab('aether-lab')} />
-
-              {/* 4-Phase Research & Engineering Methodology */}
-              <MethodologySection />
-
-              {/* Verified Honors & Awards */}
-              <HonorsServiceSection 
-                awards={awards}
-                onViewAllAwards={() => setViewMode('awards-page')}
-              />
-
-              {/* Academic Journey Timeline */}
-              <AcademicJourneySection />
-
-              {/* Research Notes & Technical Writing (Blog) */}
-              <BlogSection />
-
-              {/* Web3 Provenance & Authenticity Hub */}
-              <Web3ProofSection />
-
-              {/* Reviewer & Collaboration Center */}
-              <CollaborateSection />
-
-              {/* Reviewer & Mentor FAQs */}
-              <FAQSection />
-
-              {/* Portfolio Footer */}
-              <PortfolioFooter
-                onNavigateSection={handleNavigateSection}
-                onOpenAudit={() => setViewMode('audit')}
-              />
-            </div>
-          )}
-
-          {viewMode === 'projects-page' && (
-            /* ================= DEDICATED ALL PROJECTS & SYSTEMS PAGE ================= */
-            <div className="animate-in fade-in duration-200">
-              <ProjectsPage
-                projects={projects}
-                onAddProject={handleAddProject}
-                onOpenLab={handleOpenLab}
-                onNavigateHome={() => setViewMode('portfolio')}
-              />
-              <PortfolioFooter
-                onNavigateSection={handleNavigateSection}
-                onOpenAudit={() => setViewMode('audit')}
-              />
-            </div>
-          )}
-
-          {viewMode === 'awards-page' && (
-            /* ================= DEDICATED HONORS & AWARDS REGISTRY PAGE ================= */
-            <div className="animate-in fade-in duration-200">
-              <AwardsPage
-                awards={awards}
-                onAddAward={handleAddAward}
-                onNavigateHome={() => setViewMode('portfolio')}
-              />
-              <PortfolioFooter
-                onNavigateSection={handleNavigateSection}
-                onOpenAudit={() => setViewMode('audit')}
-              />
-            </div>
-          )}
-
-          {viewMode === 'audit' && (
-            /* ================= FORMAL 10/10 AUDIT & RATING DOSSIER ================= */
-            <div className="animate-in fade-in duration-200">
-              <AuditHeader
-                currentScore={currentOverallScore}
-                onPrint={handlePrint}
-                activeSection={activeSection}
-                onSelectSection={handleNavigateSection}
-              />
-
-              {/* Rating Hero Header */}
-              <div id="overview">
-                <RatingHero
-                  score={currentOverallScore}
-                  onNavigateToMatrix={() => handleNavigateSection('matrix')}
-                  onNavigateToCustomizer={() => handleNavigateSection('customizer')}
-                />
-              </div>
-
-              {/* Multi-Dimensional 6-Pillar Scorecard Matrix */}
-              <ScorecardMatrix dimensions={dimensions} />
-
-              {/* Granular Project Deep Dives */}
-              <ProjectDeepDive />
-
-              {/* Interactive Score Simulator */}
-              <InteractiveScoreCustomizer
-                dimensions={dimensions}
-                onScoresChange={setDimensions}
-                onReset={() => setDimensions(rampedDimensions)}
-                calculatedScore={currentOverallScore}
-              />
-
-              {/* AI Persona Review Generator */}
-              <AIReviewGenerator />
-
-              {/* Site Health & Telemetry Audit */}
-              <SiteHealthAudit />
-
-              {/* 10.0 Actionable Strategic Roadmap */}
-              <ActionableRoadmap />
-
-              {/* Audit Footer */}
-              <AuditFooter />
-            </div>
-          )}
+        <main id="main-content" tabIndex={-1} className="flex-1 outline-none">
+          {viewMode === 'portfolio' && <PuckPageRenderer page="portfolio" data={getPuckData('portfolio')} runtime={puckRuntime} />}
+          {viewMode === 'projects-page' && <PuckPageRenderer page="projects-page" data={getPuckData('projects-page')} runtime={puckRuntime} />}
+          {viewMode === 'awards-page' && <PuckPageRenderer page="awards-page" data={getPuckData('awards-page')} runtime={puckRuntime} />}
+          {viewMode === 'labs-page' && <PuckPageRenderer page="labs-page" data={getPuckData('labs-page')} runtime={puckRuntime} />}
+          {viewMode === 'audit' && <PuckPageRenderer page="audit" data={getPuckData('audit')} runtime={puckRuntime} />}
         </main>
       </div>
+      {viewMode === 'editor' && <PuckEditorPage runtime={puckRuntime} onExit={() => setViewMode('portfolio')} />}
     </div>
   );
 }

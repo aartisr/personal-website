@@ -58,7 +58,7 @@ export const ResearchAgendaSection: React.FC<ResearchAgendaSectionProps> = ({
       icon: Bus,
       color: 'blue',
       metrics: [
-        { label: 'Recognition', value: 'Citadel Securities Prize' },
+        { label: 'Research status', value: 'Active inquiry' },
         { label: 'Corridors Analyzed', value: 'Routes 426, 429, 111' },
         { label: 'Data Source', value: 'GTFS-RT Public Feeds' }
       ],
@@ -78,7 +78,7 @@ export const ResearchAgendaSection: React.FC<ResearchAgendaSectionProps> = ({
       icon: Trees,
       color: 'emerald',
       metrics: [
-        { label: 'Recognition', value: 'Broadcom Commitment Award' },
+        { label: 'Research status', value: 'Active inquiry' },
         { label: 'Thermal Buffer', value: 'Up to -8.2°F Peak Cooling' },
         { label: 'UN SDG Alignment', value: 'SDG #11 Sustainable Cities' }
       ],
@@ -125,10 +125,10 @@ export const ResearchAgendaSection: React.FC<ResearchAgendaSectionProps> = ({
               Core Research Pillars
             </div>
             <h2 className="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight font-display">
-              Evidence-Led Civic & Computational Systems
+              Research-Led Civic Systems & Computational Methods
             </h2>
             <p className="mt-1 text-sm text-slate-700 max-w-2xl">
-              Explore Aarti Sri Ravikumar's primary research initiatives, their empirical methodologies, and interactive sandboxes.
+              A working portfolio of public projects that connects real community questions to computational methods, documented prototypes, and inspectable evidence.
             </p>
           </div>
 
@@ -138,7 +138,7 @@ export const ResearchAgendaSection: React.FC<ResearchAgendaSectionProps> = ({
               className="inline-flex items-center px-4 py-2 text-xs font-bold text-slate-900 bg-slate-100 hover:bg-indigo-50 hover:text-indigo-700 border border-slate-200 rounded-xl transition-all shadow-2xs self-start md:self-end"
             >
               <Layers className="w-3.5 h-3.5 mr-1.5 text-indigo-600" />
-              <span>Explore All Projects ({projects.length || 8})</span>
+              <span>Explore the growing research catalog</span>
               <ArrowRight className="w-3.5 h-3.5 ml-1.5" />
             </button>
           )}

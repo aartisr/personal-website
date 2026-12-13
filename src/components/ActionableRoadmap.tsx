@@ -8,13 +8,13 @@ export const ActionableRoadmap: React.FC = () => {
       <div className="mb-8">
         <div className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-100 mb-2">
           <Target className="w-3.5 h-3.5 mr-1" />
-          The Path to Perfection
+          Review priorities
         </div>
         <h2 className="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight font-display">
-          How ai-aarti.com Can Achieve a Flawless 10.0 / 10.0
+          Practical next improvements for ai-aarti.com
         </h2>
         <p className="mt-1 text-sm text-slate-700 max-w-3xl">
-          Actionable, high-leverage enhancements designed for Aarti Sri Ravikumar to elevate her platform from outstanding (9.2) to nationally definitive (10.0).
+          Actionable, high-leverage enhancements designed to strengthen clarity, accessibility, evidence, and maintainability over time.
         </p>
       </div>
 
@@ -60,14 +60,14 @@ export const ActionableRoadmap: React.FC = () => {
       </div>
 
       {/* Summary Banner */}
-      <div className="mt-8 p-6 bg-gradient-to-r from-indigo-900 to-slate-900 rounded-3xl text-white flex flex-col md:flex-row items-center justify-between gap-4 shadow-sm">
+      <div className="site-dark-gradient mt-8 p-6 rounded-3xl text-white flex flex-col md:flex-row items-center justify-between gap-4 shadow-sm">
         <div className="flex items-center space-x-4">
           <div className="p-3 bg-white/10 rounded-2xl shrink-0">
             <Rocket className="w-6 h-6 text-indigo-300" />
           </div>
           <div>
             <h4 className="text-base font-bold font-display">
-              Ready to Export Official Audit Dossier?
+              Ready to review the quality notes?
             </h4>
             <p className="text-xs text-slate-300 mt-0.5">
               Print or download the formatted executive summary for college admissions, scholarship juries, or mentor reviews.

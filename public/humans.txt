@@ -1,0 +1,10 @@
+/* TEAM */
+Creator: Aarti Sri Ravikumar
+Role: Student researcher, software project builder, and civic technology innovator
+Location: Saugus, Massachusetts, United States
+GitHub: https://github.com/aartisr
+
+/* SITE */
+Name: ai-aarti.com
+Standards: semantic HTML, Schema.org JSON-LD, WCAG-minded accessibility, llms.txt
+Last updated: 2026-12-13

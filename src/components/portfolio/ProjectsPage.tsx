@@ -40,6 +40,7 @@ export const ProjectsPage: React.FC<ProjectsPageProps> = ({
   const [selectedCategory, setSelectedCategory] = useState<string>('All');
   const [selectedStatus, setSelectedStatus] = useState<string>('All');
   const [viewMode, setViewMode] = useState<'grid' | 'table'>('grid');
+  const [showAll, setShowAll] = useState(false);
   const [activeProjectModal, setActiveProjectModal] = useState<PortfolioProject | null>(null);
   const [isAddModalOpen, setIsAddModalOpen] = useState(false);
 
@@ -48,16 +49,13 @@ export const ProjectsPage: React.FC<ProjectsPageProps> = ({
     title: '',
     subtitle: '',
     category: 'Civic Tech & Transit',
-    status: 'Live & Operational',
+    status: 'Active Research',
     year: '2026',
     summary: '',
     problemStatement: '',
     solutionArchitecture: '',
     techStack: [],
-    impactMetrics: [
-      { label: 'Key Outcome', value: '100% Validated' },
-      { label: 'Scope', value: 'Community Scale' }
-    ],
+    impactMetrics: [{ label: 'Evidence state', value: 'Repository evidence' }],
     keyStrengths: [],
     githubUrl: '',
     liveDemoUrl: '',
@@ -77,7 +75,7 @@ export const ProjectsPage: React.FC<ProjectsPageProps> = ({
     'Open Source Tools'
   ];
 
-  const statuses = ['All', 'Live & Operational', 'Active Research', 'Framework Spec', 'Completed'];
+  const statuses = ['All', 'Live & Operational', 'Active Research', 'Repository Evidence', 'Framework Spec', 'Completed'];
 
   // Filtered project list
   const filteredProjects = useMemo(() => {
@@ -95,9 +93,13 @@ export const ProjectsPage: React.FC<ProjectsPageProps> = ({
     });
   }, [projects, searchQuery, selectedCategory, selectedStatus]);
 
+  const visibleProjects = showAll || searchQuery.trim() || selectedCategory !== 'All' || selectedStatus !== 'All'
+    ? filteredProjects
+    : filteredProjects.slice(0, 12);
+
   const handleCreateProject = (e: React.FormEvent) => {
     e.preventDefault();
-    if (!newForm.title || !newForm.summary) return;
+    if (!newForm.title || !newForm.summary || !newForm.githubUrl) return;
 
     const created: PortfolioProject = {
       id: newForm.title.toLowerCase().replace(/[^a-z0-9]+/g, '-'),
@@ -110,8 +112,8 @@ export const ProjectsPage: React.FC<ProjectsPageProps> = ({
       problemStatement: newForm.problemStatement,
       solutionArchitecture: newForm.solutionArchitecture,
       techStack: newForm.techStack && newForm.techStack.length > 0 ? newForm.techStack : ['TypeScript', 'React'],
-      impactMetrics: newForm.impactMetrics || [{ label: 'Status', value: 'Deployed' }],
-      keyStrengths: newForm.keyStrengths && newForm.keyStrengths.length > 0 ? newForm.keyStrengths : ['Evidence-led architecture'],
+      impactMetrics: newForm.impactMetrics || [{ label: 'Evidence state', value: 'Repository evidence' }],
+      keyStrengths: newForm.keyStrengths && newForm.keyStrengths.length > 0 ? newForm.keyStrengths : ['Public repository linked'],
       githubUrl: newForm.githubUrl,
       liveDemoUrl: newForm.liveDemoUrl,
       featured: newForm.featured
@@ -130,7 +132,7 @@ export const ProjectsPage: React.FC<ProjectsPageProps> = ({
       problemStatement: '',
       solutionArchitecture: '',
       techStack: [],
-      impactMetrics: [{ label: 'Key Outcome', value: '100% Validated' }],
+      impactMetrics: [{ label: 'Evidence state', value: 'Repository evidence' }],
       keyStrengths: []
     });
   };
@@ -152,20 +154,20 @@ export const ProjectsPage: React.FC<ProjectsPageProps> = ({
             <div>
               <div className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-indigo-50 text-indigo-700 border border-indigo-100 mb-2">
                 <Layers className="w-3.5 h-3.5 mr-1 text-indigo-600" />
-                Comprehensive Research & Engineering Index
+                Evidence-led research & engineering index
               </div>
               <h1 className="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight font-display">
                 Projects & Computational Systems
               </h1>
               <p className="mt-1 text-sm text-slate-600 max-w-2xl">
-                A dedicated, multi-faceted catalog of all shipped software, active research sandboxes, open specifications, and community data pipelines by Aarti Sri Ravikumar.
+                A growing catalog of public repositories, detailed case studies, active research sandboxes, open specifications, and community data pipelines by Aarti Sri Ravikumar.
               </p>
             </div>
 
-            <div className="flex items-center space-x-3 shrink-0">
+            <div className="flex w-full items-center space-x-3 sm:w-auto sm:shrink-0">
               <button
                 onClick={() => setIsAddModalOpen(true)}
-                className="inline-flex items-center px-4 py-2 text-xs font-bold text-white bg-slate-900 hover:bg-indigo-600 rounded-xl transition-all shadow-2xs"
+                className="inline-flex w-full items-center justify-center px-4 py-2 text-xs font-bold text-white bg-slate-900 hover:bg-indigo-600 rounded-xl transition-all shadow-2xs sm:w-auto"
               >
                 <Plus className="w-3.5 h-3.5 mr-1.5" />
                 <span>Add New Project / Proposal</span>
@@ -268,7 +270,12 @@ export const ProjectsPage: React.FC<ProjectsPageProps> = ({
 
         {/* Results Counter */}
         <div className="flex items-center justify-between text-xs text-slate-500 font-semibold px-1">
-          <span>Showing {filteredProjects.length} of {projects.length} total projects</span>
+          <span>Showing {visibleProjects.length} of {filteredProjects.length} matching repositories</span>
+          {!searchQuery.trim() && selectedCategory === 'All' && selectedStatus === 'All' && (
+            <button type="button" onClick={() => setShowAll((current) => !current)} className="rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs font-bold text-slate-700 transition-colors hover:border-indigo-400 hover:text-indigo-700">
+              {showAll ? 'Show focused view' : `Show all ${projects.length} repositories`}
+            </button>
+          )}
           {(selectedCategory !== 'All' || selectedStatus !== 'All' || searchQuery) && (
             <button
               onClick={() => {
@@ -286,7 +293,7 @@ export const ProjectsPage: React.FC<ProjectsPageProps> = ({
         {/* View Mode: Grid View */}
         {viewMode === 'grid' ? (
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {filteredProjects.map((project) => (
+            {visibleProjects.map((project) => (
               <div
                 key={project.id}
                 className="bg-white rounded-3xl border border-slate-200/90 p-6 flex flex-col justify-between hover:shadow-md hover:border-indigo-300 transition-all group"
@@ -407,7 +414,7 @@ export const ProjectsPage: React.FC<ProjectsPageProps> = ({
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-slate-100">
-                  {filteredProjects.map((project) => (
+                  {visibleProjects.map((project) => (
                     <tr key={project.id} className="hover:bg-slate-50/80 transition-colors">
                       <td className="py-3.5 px-4">
                         <div className="font-bold text-slate-900 font-display text-sm">
@@ -706,9 +713,10 @@ export const ProjectsPage: React.FC<ProjectsPageProps> = ({
 
                 <div className="grid grid-cols-2 gap-3">
                   <div>
-                    <label className="font-bold text-slate-900 block mb-1">GitHub Repo URL (Optional)</label>
+                    <label className="font-bold text-slate-900 block mb-1">GitHub Repo URL *</label>
                     <input
                       type="url"
+                      required
                       placeholder="https://github.com/aartisr/..."
                       value={newForm.githubUrl}
                       onChange={(e) => setNewForm({ ...newForm, githubUrl: e.target.value })}

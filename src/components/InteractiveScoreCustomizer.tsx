@@ -120,7 +120,7 @@ export const InteractiveScoreCustomizer: React.FC<InteractiveScoreCustomizerProp
             </button>
 
             {/* Recalculated Score Pill */}
-            <div className="px-4 py-2 bg-gradient-to-r from-indigo-600 to-violet-600 rounded-xl text-white shadow-xs text-center">
+            <div className="site-accent-gradient px-4 py-2 rounded-xl text-white shadow-xs text-center">
               <span className="text-[10px] uppercase tracking-wider block font-medium opacity-90">
                 Simulated Score
               </span>

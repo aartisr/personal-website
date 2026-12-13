@@ -1,5 +1,6 @@
 import express from 'express';
 import path from 'path';
+import fs from 'fs';
 import { createServer as createViteServer } from 'vite';
 import { GoogleGenAI } from '@google/genai';
 import dotenv from 'dotenv';
@@ -8,6 +9,76 @@ dotenv.config();
 
 const app = express();
 const PORT = 3000;
+
+const routeSeo: Record<string, { title: string; description: string; name: string; type: string }> = {
+  '/': {
+    title: 'Aarti Sri Ravikumar | Student Researcher & Civic Technology Portfolio',
+    description: 'Aarti Sri Ravikumar’s public research portfolio: student-built software, resilient learning systems, civic technology, climate research, technical writing, and GitHub-backed project evidence.',
+    name: 'Aarti Sri Ravikumar — Student Research Portfolio',
+    type: 'ProfilePage',
+  },
+  '/projects': {
+    title: 'Research Projects | Aarti Sri Ravikumar',
+    description: 'Explore Aarti Sri Ravikumar’s evidence-led software projects across student well-being, MBTA transit, climate resilience, AI legibility, GIS, and privacy.',
+    name: 'Research Projects by Aarti Sri Ravikumar',
+    type: 'CollectionPage',
+  },
+  '/honors': {
+    title: 'Honors & Service | Aarti Sri Ravikumar',
+    description: 'Recognition, service, academic milestones, and community contributions from student researcher Aarti Sri Ravikumar.',
+    name: 'Honors and Service — Aarti Sri Ravikumar',
+    type: 'CollectionPage',
+  },
+  '/labs': {
+    title: 'Interactive Research Labs | Aarti Sri Ravikumar',
+    description: 'Interactive demonstrations for Aether student resiliency, Boston MBTA transit analysis, urban climate resilience, and machine discoverability research.',
+    name: 'Interactive Research Labs — Aarti Sri Ravikumar',
+    type: 'CollectionPage',
+  },
+  '/site-quality': {
+    title: 'Site Quality & Methodology | ai-aarti.com',
+    description: 'Transparent site quality, accessibility, technical, and discoverability methodology for ai-aarti.com.',
+    name: 'Site Quality and Methodology — ai-aarti.com',
+    type: 'WebPage',
+  },
+};
+
+function escapeHtml(value: string): string {
+  return value.replace(/[&<>"']/g, (character) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[character] || character);
+}
+
+function renderSeoHtml(template: string, pathname: string): string {
+  const seo = routeSeo[pathname] || routeSeo['/'];
+  const canonical = `https://ai-aarti.com${pathname === '/' ? '/' : pathname}`;
+  const structuredData = {
+    '@context': 'https://schema.org',
+    '@type': seo.type,
+    '@id': `${canonical}#page`,
+    url: canonical,
+    name: seo.name,
+    description: seo.description,
+    isPartOf: { '@id': 'https://ai-aarti.com/#website' },
+    about: { '@id': 'https://ai-aarti.com/#aarti-sri-ravikumar' },
+    breadcrumb: {
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://ai-aarti.com/' },
+        ...(pathname !== '/' ? [{ '@type': 'ListItem', position: 2, name: seo.name, item: canonical }] : []),
+      ],
+    },
+  };
+
+  return template
+    .replace(/<title>[^<]*<\/title>/, `<title>${escapeHtml(seo.title)}</title>`)
+    .replace(/(<meta name="description" content=")[^"]*(" \/>)/, `$1${escapeHtml(seo.description)}$2`)
+    .replace(/(<meta property="og:url" content=")[^"]*(" \/>)/, `$1${canonical}$2`)
+    .replace(/(<meta property="og:title" content=")[^"]*(" \/>)/, `$1${escapeHtml(seo.title)}$2`)
+    .replace(/(<meta property="og:description" content=")[^"]*(" \/>)/, `$1${escapeHtml(seo.description)}$2`)
+    .replace(/(<meta name="twitter:title" content=")[^"]*(" \/>)/, `$1${escapeHtml(seo.title)}$2`)
+    .replace(/(<meta name="twitter:description" content=")[^"]*(" \/>)/, `$1${escapeHtml(seo.description)}$2`)
+    .replace(/(<link rel="canonical" href=")[^"]*(" \/>)/, `$1${canonical}$2`)
+    .replace('</head>', `<script type="application/ld+json">${JSON.stringify(structuredData)}</script></head>`);
+}
 
 app.use(express.json({ limit: '10mb' }));
 
@@ -182,7 +253,9 @@ async function startServer() {
     const distPath = path.join(process.cwd(), 'dist');
     app.use(express.static(distPath));
     app.get('*', (req, res) => {
-      res.sendFile(path.join(distPath, 'index.html'));
+      const template = fs.readFileSync(path.join(distPath, 'index.html'), 'utf8');
+      const pathname = req.path === '/' ? '/' : req.path.replace(/\/$/, '');
+      res.type('html').send(renderSeoHtml(template, pathname));
     });
   }
 

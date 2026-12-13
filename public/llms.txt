@@ -9,15 +9,10 @@ Aarti Sri Ravikumar is a student social entrepreneur, researcher, and software p
 ## Pages
 
 - https://ai-aarti.com/ - Research profile, project evidence, methods, writing, and collaboration pathways
-- https://ai-aarti.com/aether-framework - Public hub for the Aether Student Resiliency Framework, its intended use, limits, and downloadable source artifact
-- https://ai-aarti.com/blog - Technical writing and research notes
-- https://ai-aarti.com/honors-service - Honors, service, recognition, leadership, and evidence framing
-- https://ai-aarti.com/support-center - Collaboration, mentorship, portfolio questions, and contact path
-- https://ai-aarti.com/testimony - Academic journey, progress signals, milestones, and learning outcomes
-- https://ai-aarti.com/web3-proof - Wallet-based authenticity and identity proof signal
-- https://ai-aarti.com/link-to-aarti - Official citation, attribution, and media information for publications and directories
-- https://ai-aarti.com/privacy-policy - Data usage and privacy commitments
-- https://ai-aarti.com/terms-of-service - Usage terms and legal policy
+- https://ai-aarti.com/projects - Searchable project index with research questions, methods, evidence, and links
+- https://ai-aarti.com/honors - Honors, service, recognition, leadership, and evidence framing
+- https://ai-aarti.com/labs - Interactive research demonstrations and experiments
+- https://ai-aarti.com/site-quality - Site methodology, audit, and responsible discoverability notes
 
 ## Topics
 
@@ -35,9 +30,16 @@ Aarti Sri Ravikumar is a student social entrepreneur, researcher, and software p
 
 - Public GitHub profile: https://github.com/aartisr
 - Research framework PDF: https://ai-aarti.com/aether-student-resiliency-framework-2026.pdf
-- RSS feed: https://ai-aarti.com/blog/rss.xml
 - XML sitemap: https://ai-aarti.com/sitemap.xml
-- Citation and media kit: https://ai-aarti.com/link-to-aarti
+
+## Verified Recognition (2026)
+
+- Broadcom Coding with Commitment® Award at the Massachusetts Science & Engineering Fair — official award-winners list: https://scifair.com/wp-content/uploads/2026/05/2026-MSEF-Middle-School-Award-Winners.pdf
+- Citadel Securities Innovation Prize at the Region IV Science Fair — PCSS II announcement: https://saugus.pioneercss.org/apps/news/show_news.jsp?REC_ID=1012125&id=0
+- Thermo Fisher Junior Innovators Challenge advancement as a top-10 Region IV Science Fair project — PCSS II announcement: https://saugus.pioneercss.org/apps/news/show_news.jsp?REC_ID=1012125&id=0
+- Principal’s Award from Pioneer Charter School of Science II — PCSS II announcement: https://saugus.pioneercss.org/apps/news/show_news.jsp?REC_ID=1020888&id=0
+
+Only these documented recognition entries are presented as awards or honors. The site does not infer awards from project participation or claim unsupported project-to-award relationships.
 
 ## Contact
 

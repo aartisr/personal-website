@@ -5,11 +5,12 @@ import { motion } from 'motion/react';
 
 interface HeroSectionProps {
   onNavigateSection: (id: string) => void;
+  onViewAllProjects?: () => void;
 }
 
-export const HeroSection: React.FC<HeroSectionProps> = ({ onNavigateSection }) => {
+export const HeroSection: React.FC<HeroSectionProps> = ({ onNavigateSection, onViewAllProjects }) => {
   return (
-    <section id="hero" className="relative overflow-hidden bg-gradient-to-b from-white via-indigo-50/30 to-white py-14 sm:py-20 border-b border-slate-200/80">
+    <section id="hero" className="site-hero relative overflow-hidden py-14 sm:py-20 border-b border-slate-200/80">
       {/* Subtle background decorative shapes */}
       <div className="absolute top-0 right-1/4 w-96 h-96 bg-indigo-200/20 rounded-full blur-3xl pointer-events-none" />
       <div className="absolute bottom-0 left-1/4 w-96 h-96 bg-emerald-100/25 rounded-full blur-3xl pointer-events-none" />
@@ -22,7 +23,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onNavigateSection }) =
             <div className="flex flex-wrap items-center gap-2">
               <span className="inline-flex items-center px-3 py-1 rounded-full text-xs font-bold bg-indigo-100 text-indigo-800 border border-indigo-200">
                 <Award className="w-3.5 h-3.5 mr-1 text-indigo-600" />
-                Citadel Securities Innovation Prize & Broadcom Award Winner
+                2026 recognition record with public evidence
               </span>
               <span className="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-800 border border-emerald-200">
                 <ShieldCheck className="w-3.5 h-3.5 mr-1 text-emerald-600" />
@@ -33,15 +34,16 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onNavigateSection }) =
             <div className="space-y-3">
               <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-slate-900 tracking-tight leading-[1.15] font-display">
                 Turning Community Challenges Into{' '}
-                <span className="bg-clip-text text-transparent bg-gradient-to-r from-indigo-600 via-indigo-700 to-violet-700">
+                <span className="site-gradient-text">
                   Resilient Systems.
                 </span>
               </h1>
               <p className="text-base sm:text-lg text-slate-700 leading-relaxed max-w-3xl">
-                I am <strong className="text-slate-900">Aarti Sri Ravikumar</strong>, student developer and civic innovator at{' '}
-                <strong className="text-indigo-900">Pioneer Charter School of Science II (PCSS-II)</strong> in Saugus, MA. I build
-                research-informed software that translates youth well-being, public transit equity, and urban climate resilience
-                into actionable, ethically bounded frameworks.
+                I am <strong className="text-slate-900">Aarti Sri Ravikumar</strong>, a student developer and researcher at{' '}
+                <strong className="text-indigo-900">Pioneer Charter School of Science II (PCSS-II)</strong> in Saugus, MA. Across
+                an evolving body of projects, I explore how software, data, and computational systems can support learning, human
+                resilience, civic life, climate adaptation, robotics, and responsible AI—with practical usefulness, transparency,
+                and clear boundaries around what each project can claim.
               </p>
             </div>
 
@@ -66,19 +68,19 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onNavigateSection }) =
             {/* Action Buttons */}
             <div className="flex flex-wrap items-center gap-3 pt-2">
               <button
-                onClick={() => onNavigateSection('interactive-labs')}
+                onClick={() => onViewAllProjects ? onViewAllProjects() : onNavigateSection('featured-research')}
                 className="inline-flex items-center px-5 py-3 text-xs sm:text-sm font-bold text-white bg-indigo-600 hover:bg-indigo-700 rounded-xl transition-all shadow-xs"
               >
-                <span>Launch Interactive Labs</span>
+                <span>Explore the research index</span>
                 <ArrowRight className="w-4 h-4 ml-2" />
               </button>
 
               <button
-                onClick={() => onNavigateSection('aether')}
+                onClick={() => onNavigateSection('featured-research')}
                 className="inline-flex items-center px-4 py-3 text-xs sm:text-sm font-semibold text-slate-700 bg-white border border-slate-300 rounded-xl hover:bg-slate-50 transition-colors shadow-2xs"
               >
                 <BookOpen className="w-4 h-4 mr-2 text-indigo-600" />
-                <span>Explore Aether Framework</span>
+                <span>See featured research</span>
               </button>
 
               <a
@@ -122,21 +124,21 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onNavigateSection }) =
                 <span className="font-bold text-slate-900 uppercase tracking-wider text-[10px] block">
                   Authenticity & Proof Signals
                 </span>
-                <div className="flex justify-between items-center text-slate-700">
+                <div className="flex flex-col gap-1 text-slate-700 sm:flex-row sm:items-center sm:justify-between">
                   <span>Student Resiliency Model:</span>
-                  <span className="font-bold text-emerald-800">4-Tier Action Framework</span>
+                  <span className="font-bold text-emerald-800 sm:text-right">4-Tier Action Framework</span>
                 </div>
-                <div className="flex justify-between items-center text-slate-700">
+                <div className="flex flex-col gap-1 text-slate-700 sm:flex-row sm:items-center sm:justify-between">
                   <span>Clinical Disclaimer:</span>
-                  <span className="font-bold text-indigo-600">Strict Non-Diagnostic</span>
+                  <span className="font-bold text-indigo-600 sm:text-right">Strict Non-Diagnostic</span>
                 </div>
-                <div className="flex justify-between items-center text-slate-700">
+                <div className="flex flex-col gap-1 text-slate-700 sm:flex-row sm:items-center sm:justify-between">
                   <span>LLM / SEO Compliance:</span>
-                  <span className="font-bold text-slate-900">100% Valid JSON-LD</span>
+                  <span className="font-bold text-slate-900 sm:text-right">100% Valid JSON-LD</span>
                 </div>
-                <div className="flex justify-between items-center text-slate-700">
+                <div className="flex flex-col gap-1 text-slate-700 sm:flex-row sm:items-center sm:justify-between">
                   <span>Open Source Records:</span>
-                  <span className="font-bold text-slate-900">github.com/aartisr</span>
+                  <span className="break-all font-bold text-slate-900 sm:text-right">github.com/aartisr</span>
                 </div>
               </div>
 

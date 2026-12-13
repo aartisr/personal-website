@@ -15,10 +15,10 @@ export const RatingHero: React.FC<RatingHeroProps> = ({
 }) => {
   // Determine verdict based on score
   const getRatingBadge = (val: number) => {
-    if (val >= 9.0) return { label: 'Top 1% Tier • Outstanding', color: 'bg-emerald-50 text-emerald-800 border-emerald-300' };
-    if (val >= 8.0) return { label: 'Top 5% Tier • Excellent', color: 'bg-blue-50 text-blue-800 border-blue-300' };
-    if (val >= 7.0) return { label: 'Proficient • Solid Foundation', color: 'bg-amber-50 text-amber-800 border-amber-300' };
-    return { label: 'Developing', color: 'bg-slate-50 text-slate-800 border-slate-300' };
+    if (val >= 9.0) return { label: 'Strong across reviewed dimensions', color: 'bg-emerald-50 text-emerald-800 border-emerald-300' };
+    if (val >= 8.0) return { label: 'Well-developed foundation', color: 'bg-blue-50 text-blue-800 border-blue-300' };
+    if (val >= 7.0) return { label: 'Developing foundation', color: 'bg-amber-50 text-amber-800 border-amber-300' };
+    return { label: 'Areas for further development', color: 'bg-slate-50 text-slate-800 border-slate-300' };
   };
 
   const badge = getRatingBadge(score);
@@ -26,19 +26,19 @@ export const RatingHero: React.FC<RatingHeroProps> = ({
   const strokeDashoffset = 283 - (283 * percentage) / 100;
 
   return (
-    <div className="bg-gradient-to-b from-white via-slate-50/50 to-white border-b border-slate-200/80 py-10 px-4 sm:px-6 lg:px-8">
+    <div className="site-light-section border-b border-slate-200/80 py-10 px-4 sm:px-6 lg:px-8">
       <div className="max-w-7xl mx-auto">
         {/* Top Breadcrumb / Subject Banner */}
         <div className="flex flex-wrap items-center justify-between gap-3 mb-6">
-          <div className="flex items-center space-x-2 text-xs font-semibold text-indigo-700 bg-indigo-50 border border-indigo-100 rounded-full px-3.5 py-1">
+          <div className="flex max-w-full items-center space-x-2 rounded-full border border-indigo-100 bg-indigo-50 px-3.5 py-1 text-xs font-semibold text-indigo-700">
             <School className="w-3.5 h-3.5" />
-            <span>Pioneer Charter School of Science II (PCSS-II) • Saugus, MA</span>
+            <span className="truncate">Pioneer Charter School of Science II (PCSS-II) • Saugus, MA</span>
           </div>
 
           <div className="flex items-center space-x-2">
             <span className="text-xs text-slate-700 font-medium">Evaluation Date:</span>
             <span className="text-xs font-semibold text-slate-700 bg-slate-100 px-2.5 py-0.5 rounded-md">
-              September 2026 Audit
+              September 2026 quality review
             </span>
           </div>
         </div>
@@ -142,8 +142,11 @@ export const RatingHero: React.FC<RatingHeroProps> = ({
           <div className="lg:col-span-8 flex flex-col justify-between space-y-5">
             <div>
               <div className="flex flex-wrap items-center gap-2 mb-2">
+                <span className="px-2.5 py-0.5 rounded-md text-xs font-semibold bg-amber-50 text-amber-900 border border-amber-200">
+                  Evidence-led self-assessment
+                </span>
                 <span className="px-2.5 py-0.5 rounded-md text-xs font-semibold bg-slate-900 text-white">
-                  Audited Portfolio: ai-aarti.com
+                  Reviewed site: ai-aarti.com
                 </span>
                 <span className="px-2.5 py-0.5 rounded-md text-xs font-semibold bg-indigo-100 text-indigo-800">
                   Founder & CEO: Aarti Sri Ravikumar
@@ -157,9 +160,9 @@ export const RatingHero: React.FC<RatingHeroProps> = ({
                 Comprehensive Rating: <span className="text-indigo-600">{score.toFixed(1)} / 10</span>
               </h1>
               <p className="mt-3 text-sm sm:text-base text-slate-700 leading-relaxed max-w-3xl">
-                <strong className="text-slate-900 font-semibold">ai-aarti.com</strong> is rated as a{' '}
-                <strong className="text-indigo-700 font-semibold">9.2 / 10</strong>, placing it in the top tier of student-authored
-                civic engineering and research portfolios nationally. Founded by student developer Aarti Sri Ravikumar,
+                <strong className="text-slate-900 font-semibold">ai-aarti.com</strong> is rated at{' '}
+                <strong className="text-indigo-700 font-semibold">{score.toFixed(1)} / 10</strong> against the published rubric below.
+                Founded by student developer Aarti Sri Ravikumar,
                 the platform demonstrates rare maturity by addressing real systemic challenges—specifically the{' '}
                 <strong className="text-slate-900">Aether Student Resiliency Framework</strong>, urban transit equity (Boston MBTA bus routes),
                 and municipal climate resilience—backed by transparent technical writing and strict non-clinical safety disclaimers.

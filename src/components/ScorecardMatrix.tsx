@@ -45,13 +45,13 @@ export const ScorecardMatrix: React.FC<ScorecardMatrixProps> = ({ dimensions }) 
       <div className="flex flex-col md:flex-row md:items-end justify-between mb-8 gap-4">
         <div>
           <div className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-indigo-50 text-indigo-700 border border-indigo-100 mb-2">
-            Multi-Dimensional Audit Breakdown
+            Multi-Dimensional Review Breakdown
           </div>
           <h2 className="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight font-display">
             The 6 Pillars of ai-aarti.com Evaluation
           </h2>
           <p className="mt-1 text-sm text-slate-700 max-w-2xl">
-            Each category is evaluated against collegiate research standards, civic impact viability, software architecture, and ethical safeguards.
+            Each category is evaluated against a transparent rubric covering research practice, civic impact, software architecture, accessibility, and ethical safeguards.
           </p>
         </div>
 
@@ -62,7 +62,7 @@ export const ScorecardMatrix: React.FC<ScorecardMatrixProps> = ({ dimensions }) 
           </div>
           <div className="flex items-center">
             <span className="w-3 h-3 rounded-full bg-slate-300 mr-1.5" />
-            <span className="text-slate-700 font-medium">Avg Student Portfolio</span>
+            <span className="text-slate-700 font-medium">Reference benchmark</span>
           </div>
         </div>
       </div>
@@ -144,7 +144,7 @@ export const ScorecardMatrix: React.FC<ScorecardMatrixProps> = ({ dimensions }) 
                 {isExpanded && (
                   <div className="mt-4 pt-4 border-t border-slate-100 space-y-2">
                     <span className="text-[11px] font-bold text-slate-900 uppercase tracking-wider block">
-                      Audit Evidence & Analysis
+                    Evidence & Analysis
                     </span>
                     <ul className="space-y-1.5">
                       {dim.details.map((detail, idx) => (

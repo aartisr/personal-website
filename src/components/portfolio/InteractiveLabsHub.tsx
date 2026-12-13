@@ -30,14 +30,14 @@ export const InteractiveLabsHub: React.FC<InteractiveLabsHubProps> = ({
     {
       id: 'mbta-lab',
       label: 'MBTA Transit Explorer',
-      badge: 'Citadel Prize Research',
+      badge: 'Transit research',
       icon: Bus,
       description: 'Real-time Boston bus headway & commuter delay simulator.'
     },
     {
       id: 'climate-lab',
       label: 'Urban Climate Lab',
-      badge: 'Broadcom Award Winner',
+      badge: 'Climate research',
       icon: Trees,
       description: 'Canopy density, thermal cooling & stormwater flood model.'
     },
@@ -51,7 +51,7 @@ export const InteractiveLabsHub: React.FC<InteractiveLabsHubProps> = ({
   ];
 
   return (
-    <section id="interactive-labs" className="py-16 bg-gradient-to-b from-slate-50 to-indigo-50/30 border-b border-slate-200/80">
+    <section id="interactive-labs" className="site-light-section py-16 border-b border-slate-200/80">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
           <div>
@@ -67,9 +67,9 @@ export const InteractiveLabsHub: React.FC<InteractiveLabsHubProps> = ({
             </p>
           </div>
 
-          <div className="flex items-center space-x-1.5 text-xs text-indigo-700 font-bold bg-indigo-50 border border-indigo-200 px-3 py-1.5 rounded-xl">
+          <div className="flex w-fit max-w-full items-center space-x-1.5 text-xs text-indigo-700 font-bold bg-indigo-50 border border-indigo-200 px-3 py-1.5 rounded-xl">
             <Sparkles className="w-3.5 h-3.5 text-indigo-600" />
-            <span>Interactive Sandbox Mode Active</span>
+            <span className="truncate">Interactive Sandbox Mode Active</span>
           </div>
         </div>
 

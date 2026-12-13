@@ -26,7 +26,7 @@ export const ProjectDeepDive: React.FC = () => {
             Flagship Project Deep Dives
           </span>
           <h2 className="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight font-display">
-            In-Depth Audits of ai-aarti.com Initiatives
+            In-Depth Reviews of ai-aarti.com Initiatives
           </h2>
           <p className="mt-1 text-sm text-slate-700 max-w-3xl">
             A granular examination of the architectural decisions, civic value, safety guardrails, and upgrade roadmaps for each featured platform.
@@ -87,7 +87,7 @@ export const ProjectDeepDive: React.FC = () => {
             </div>
 
             {/* Score Box */}
-            <div className="flex lg:flex-col items-center justify-between lg:justify-center p-4 bg-slate-50 border border-slate-200 rounded-2xl shrink-0 min-w-[160px] text-center">
+            <div className="flex w-full min-w-0 shrink-0 items-center justify-between rounded-2xl border border-slate-200 bg-slate-50 p-4 text-center lg:w-auto lg:min-w-[160px] lg:flex-col lg:justify-center">
               <div>
                 <span className="text-[11px] font-bold text-slate-700 uppercase tracking-wider block">
                   Project Grade
@@ -148,7 +148,7 @@ export const ProjectDeepDive: React.FC = () => {
               </div>
             </div>
 
-            {/* Right: Path to 10/10 Score Enhancement */}
+              {/* Right: Next improvements */}
             <div className="bg-indigo-50/40 rounded-2xl p-5 border border-indigo-100">
               <div className="flex items-center space-x-2 text-sm font-bold text-indigo-950 mb-2">
                 <Lightbulb className="w-4 h-4 text-amber-500" />

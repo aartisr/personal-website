@@ -6,7 +6,7 @@ export const AARTI_PROFILE = {
   school: 'Pioneer Charter School of Science II (PCSS-II)',
   location: 'Saugus, Massachusetts',
   avatar: 'https://avatars.githubusercontent.com/u/166765628?v=4',
-  heroTagline: 'Research-informed software, resilient learning systems, and civic technology for communities, educators, and reviewers.',
+  heroTagline: 'Research-informed software, learning systems, civic technology, and computational prototypes for communities, educators, and curious reviewers.',
   status: 'Open to thoughtful academic and technical collaboration',
   githubUrl: 'https://github.com/aartisr',
   frameworkPdf: '/aether-student-resiliency-framework-2026.pdf',
@@ -41,7 +41,6 @@ export const PORTFOLIO_PROJECTS_LIST: PortfolioProject[] = [
     liveDemoUrl: 'https://aether.ai-aarti.com/',
     labTarget: 'aether-lab',
     whitepaperUrl: '/aether-student-resiliency-framework-2026.pdf',
-    awardReceived: 'Broadcom Foundation SDG Alignment'
   },
   {
     id: 'mbta-transit',
@@ -68,7 +67,6 @@ export const PORTFOLIO_PROJECTS_LIST: PortfolioProject[] = [
     githubUrl: 'https://github.com/aartisr/mbta-transit-inquiry',
     liveDemoUrl: '#interactive-labs',
     labTarget: 'mbta-lab',
-    awardReceived: 'Citadel Securities Innovation Prize'
   },
   {
     id: 'urban-climate',
@@ -95,7 +93,6 @@ export const PORTFOLIO_PROJECTS_LIST: PortfolioProject[] = [
     githubUrl: 'https://github.com/aartisr/urban-climate-sim',
     liveDemoUrl: '#interactive-labs',
     labTarget: 'climate-lab',
-    awardReceived: 'Broadcom Coding with Commitment Award'
   },
   {
     id: 'ai-seo-architecture',
@@ -146,7 +143,6 @@ export const PORTFOLIO_PROJECTS_LIST: PortfolioProject[] = [
     ],
     techStack: ['React', 'TypeScript', 'TailwindCSS', 'Markdown CMS'],
     githubUrl: 'https://github.com/aartisr/pcss-stem-circle',
-    awardReceived: 'PCSS-II Academic Leadership Award'
   },
   {
     id: 'north-shore-gis-pipeline',
@@ -220,95 +216,64 @@ export const PORTFOLIO_PROJECTS_LIST: PortfolioProject[] = [
 
 export const HONORS_LIST: HonorAward[] = [
   {
-    id: 'citadel-prize',
-    title: 'Citadel Securities Innovation Prize',
-    organization: 'Citadel Securities / Regional Science & Technology Fair',
-    year: '2025–2026',
-    category: 'Innovation Award',
-    level: 'National / Industry',
-    featured: true,
-    badgeColor: 'bg-amber-100 text-amber-900 border-amber-300',
-    description: 'Awarded for exemplary algorithmic rigor, high-impact civic data modeling, and practical problem translation addressing real-world community transit friction.',
-    criteria: 'Evaluated by senior financial engineers and quantitative researchers on mathematical rigor, data pipeline scalability, and civic relevance.',
-    citation: 'Recognized for pioneering civic technology frameworks and responsible systems design.'
-  },
-  {
-    id: 'broadcom-award',
-    title: 'Broadcom Coding with Commitment Award',
-    organization: 'Broadcom Foundation',
-    year: '2024–2025',
+    id: 'broadcom-coding-with-commitment-2026',
+    title: 'Broadcom Coding with Commitment® Award',
+    organization: 'Broadcom Foundation · Massachusetts Science & Engineering Fair',
+    year: '2026',
     category: 'Science & Engineering Fair',
-    level: 'National / Industry',
+    level: 'State / Regional',
     featured: true,
     badgeColor: 'bg-indigo-100 text-indigo-900 border-indigo-300',
-    description: 'Recognizes students whose software project solves a community problem that aligns with the United Nations Sustainable Development Goals (Good Health & Well-Being and Sustainable Communities).',
-    criteria: 'Selected for demonstrating deep computational thinking combined with measurable social impact addressing urban heat mitigation and youth well-being.',
-    citation: 'Honored for building computational systems with measurable civic commitment and student well-being focus.'
+    description: 'Received the middle-school special award at the Massachusetts Science & Engineering Fair for using coding and STEM skills in a real-world problem context.',
+    criteria: 'The cited project was Fractal Exploration, which used self-built code, advanced mathematics, and image analysis to explore fractal patterns and limits of AI systems.',
+    evidenceLink: 'https://scifair.com/wp-content/uploads/2026/05/2026-MSEF-Middle-School-Award-Winners.pdf',
+    evidenceLabel: 'MSEF award-winners list',
+    citation: 'Documented in the official Massachusetts Science & Engineering Fair middle-school award-winners list.'
   },
   {
-    id: 'mass-science-fair',
-    title: 'Massachusetts Science & Engineering Fair (MSEF) Finalist',
-    organization: 'Massachusetts Science & Engineering Fair / Regional Committee',
-    year: '2025',
+    id: 'citadel-innovation-prize-2026',
+    title: 'Citadel Securities Innovation Prize',
+    organization: 'Region IV Science Fair',
+    year: '2026',
+    category: 'Science & Engineering Fair',
+    level: 'State / Regional',
+    featured: true,
+    badgeColor: 'bg-amber-100 text-amber-900 border-amber-300',
+    description: 'Won the Citadel Securities Innovation Prize at the Region IV Science Fair.',
+    criteria: 'The public school announcement verifies the prize and fair setting. It does not identify the project title, so this record does not infer one.',
+    evidenceLink: 'https://saugus.pioneercss.org/apps/news/show_news.jsp?REC_ID=1012125&id=0',
+    evidenceLabel: 'PCSS II announcement',
+    citation: 'Documented in a public Pioneer Charter School of Science II announcement.'
+  },
+  {
+    id: 'thermo-fisher-advancement-2026',
+    title: 'Thermo Fisher Junior Innovators Challenge advancement',
+    organization: 'Region IV Science Fair',
+    year: '2026',
     category: 'Science & Engineering Fair',
     level: 'State / Regional',
     featured: true,
     badgeColor: 'bg-blue-100 text-blue-900 border-blue-300',
-    description: 'Selected as top regional finalist for computational transit equity data modeling and GTFS delay correlation research.',
-    criteria: 'Rigorous peer evaluation by MIT and Harvard engineering faculty on empirical methodology and testable hypothesis execution.',
-    citation: 'First-place regional honors for civic infrastructure data modeling.'
+    description: 'Advanced as one of the top 10 projects at the Region IV Science Fair to the Thermo Fisher Junior Innovators Challenge.',
+    criteria: 'This record describes advancement at the regional fair and does not claim a final placement in the national challenge.',
+    evidenceLink: 'https://saugus.pioneercss.org/apps/news/show_news.jsp?REC_ID=1012125&id=0',
+    evidenceLabel: 'PCSS II announcement',
+    citation: 'Documented as a top-10 regional-fair advancement in a public Pioneer Charter School of Science II announcement.'
   },
   {
-    id: 'pcss-leadership',
-    title: 'Academic Leadership & STEM Mentorship Citation',
-    organization: 'Pioneer Charter School of Science II (PCSS-II)',
-    year: '2024–2026',
+    id: 'principals-award-2026',
+    title: 'Principal’s Award',
+    organization: 'Pioneer Charter School of Science II',
+    year: '2026',
     category: 'Academic Leadership',
     level: 'Institutional & School',
     featured: true,
     badgeColor: 'bg-emerald-100 text-emerald-900 border-emerald-300',
-    description: 'Peer tutor, student researcher, and leader in computer science initiatives, facilitating collaborative workshops on software development, writing, and ethical research.',
-    criteria: 'Awarded by school administration and department chairs for sustained peer academic support and science fair mentorship.',
-    citation: 'Exemplary leadership in fostering inclusive peer learning and science fair preparation.'
-  },
-  {
-    id: 'civic-transit-service',
-    title: 'Civic Mobility & Transit Equity Research Recognition',
-    organization: 'Massachusetts Civic Tech & Youth Innovation Showcase',
-    year: '2025',
-    category: 'Civic Service',
-    level: 'State / Regional',
-    featured: false,
-    badgeColor: 'bg-sky-100 text-sky-900 border-sky-300',
-    description: 'Acknowledged for analyzing real-time MBTA bus data to highlight transit reliability and frequency gaps in suburban commuter corridors like Saugus and Malden.',
-    criteria: 'Civic jury recognition for open data transparency and commuter equity awareness.',
-    citation: 'Demonstrated dedication to open civic data transparency and commuter equity.'
-  },
-  {
-    id: 'ncwit-aspirations',
-    title: 'NCWIT Award for Aspirations in Computing (Honorable Mention)',
-    organization: 'National Center for Women & Information Technology (NCWIT)',
-    year: '2025–2026',
-    category: 'National & Industry Prize',
-    level: 'National / Industry',
-    featured: false,
-    badgeColor: 'bg-violet-100 text-violet-900 border-violet-300',
-    description: 'Recognized for high aptitude and passion for computing, algorithmic problem solving, leadership, and outstanding community engagement.',
-    criteria: 'National computing talent review evaluating technical projects, leadership in school CS circles, and future impact aspirations.',
-    citation: 'Recognized for exceptional computational aptitude and civic leadership.'
-  },
-  {
-    id: 'ap-scholar-distinction',
-    title: 'AP Scholar with Distinction & STEM Honors',
-    organization: 'College Board & PCSS-II Academic Department',
-    year: '2025',
-    category: 'Academic Leadership',
-    level: 'Institutional & School',
-    featured: false,
-    badgeColor: 'bg-slate-100 text-slate-800 border-slate-300',
-    description: 'Maintained highest honor roll standing with perfect scores across advanced placement Computer Science, Calculus, and Sciences curricula.',
-    criteria: 'Recognizes outstanding academic performance across multiple rigorous college-level examinations.',
-    citation: 'Demonstrated academic rigor and sustained mastery in mathematical and computational coursework.'
+    description: 'Named a middle-school recipient of the Principal’s Award, recognizing leadership, kindness, perseverance, academic excellence, service, and school spirit through the school’s nomination and review process.',
+    criteria: 'The school announcement connects the recognition with the Aether Student Resiliency Platform and Student Productivity Hub as tools created to support students and peers.',
+    evidenceLink: 'https://saugus.pioneercss.org/apps/news/show_news.jsp?REC_ID=1020888&id=0',
+    evidenceLabel: 'PCSS II announcement',
+    citation: 'Documented in a public Pioneer Charter School of Science II announcement.'
   }
 ];
 
@@ -396,7 +361,7 @@ export const JOURNEY_MILESTONES: JourneyMilestone[] = [
     title: 'Civic Mobility & Urban Transit Data Modeling',
     role: 'Student Developer',
     institution: 'Boston Civic Tech Community',
-    description: 'Engineered real-time MBTA bus inquiry system parsing GTFS feeds to analyze frequency variance on Saugus/Malden suburban routes. Won Citadel Securities Innovation Prize.',
+    description: 'Engineered a real-time MBTA bus inquiry system parsing GTFS feeds to analyze frequency variance on Saugus and Malden suburban routes.',
     artifacts: ['MBTA Bus Ingestion API', 'Transit Delay Correlator'],
     type: 'code'
   },
@@ -404,8 +369,8 @@ export const JOURNEY_MILESTONES: JourneyMilestone[] = [
     period: '2024–2025',
     title: 'Urban Climate Microclimate & Heat Island Analysis',
     role: 'Lead Project Investigator',
-    institution: 'Science Fair & Broadcom Foundation',
-    description: 'Designed neighborhood sensor dataset visualizer evaluating urban canopy cooling and flood resilience. Received Broadcom Coding with Commitment Award.',
+    institution: 'Science Fair Research',
+    description: 'Designed a neighborhood sensor dataset visualizer evaluating urban canopy cooling and flood resilience.',
     artifacts: ['Urban Island Geospatial Map', 'Canopy Heat Model'],
     type: 'service'
   },

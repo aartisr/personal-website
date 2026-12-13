@@ -123,7 +123,7 @@ export const AIReviewGenerator: React.FC = () => {
                 type="text"
                 value={customPrompt}
                 onChange={(e) => setCustomPrompt(e.target.value)}
-                placeholder="e.g. Focus on Aether non-clinical boundaries, MBTA API, or 10/10 potential"
+                placeholder="e.g. Focus on Aether safeguards, MBTA data, or documentation quality"
                 className="w-full bg-white border border-slate-300 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500 shadow-2xs placeholder:text-slate-700"
               />
               <p className="text-[11px] text-slate-700">
@@ -146,7 +146,7 @@ export const AIReviewGenerator: React.FC = () => {
                 ) : (
                   <>
                     <Bot className="w-4 h-4 mr-2" />
-                    <span>Run AI Audit</span>
+                  <span>Generate review notes</span>
                   </>
                 )}
               </button>
@@ -237,7 +237,7 @@ export const AIReviewGenerator: React.FC = () => {
               <div>
                 <div className="flex items-center space-x-2 text-xs font-bold text-indigo-900 uppercase tracking-wider mb-2.5">
                   <Lightbulb className="w-4 h-4 text-indigo-600" />
-                  <span>Recommendations for 10/10 Mastery</span>
+                  <span>Recommendations for continued improvement</span>
                 </div>
                 <ul className="space-y-2">
                   {reviewResult.recommendations?.map((rec, idx) => (

@@ -1,0 +1,3 @@
+Contact: https://ai-aarti.com/support-center
+Preferred-Languages: en
+Canonical: https://ai-aarti.com/.well-known/security.txt

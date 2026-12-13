@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Trees, Sun, Droplets, ShieldCheck, Award, TrendingDown, Thermometer, Wind } from 'lucide-react';
+import { Trees, Sun, Droplets, ShieldCheck, TrendingDown, Thermometer, Wind } from 'lucide-react';
 
 export const ClimateResilienceLab: React.FC = () => {
   const [treeCanopyPct, setTreeCanopyPct] = useState<number>(22); // 5% to 60%
@@ -20,10 +20,6 @@ export const ClimateResilienceLab: React.FC = () => {
           <div className="flex items-center space-x-2">
             <span className="px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-100 text-emerald-900 border border-emerald-300">
               Interactive Lab • Urban Climate
-            </span>
-            <span className="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-indigo-50 text-indigo-800 border border-indigo-200 flex items-center">
-              <Award className="w-3.5 h-3.5 mr-1 text-indigo-600" />
-              Broadcom Coding with Commitment Award
             </span>
           </div>
           <h3 className="text-xl sm:text-2xl font-bold text-slate-900 font-display mt-1.5">
@@ -141,7 +137,7 @@ export const ClimateResilienceLab: React.FC = () => {
 
           <div className="text-[11px] text-slate-400 border-t border-slate-800 pt-3 flex justify-between items-center">
             <span>Aligned with UN SDG #11: Sustainable Cities</span>
-            <span className="text-emerald-400 font-semibold">Broadcom Award Recognized</span>
+            <span className="text-emerald-400 font-semibold">Research prototype</span>
           </div>
         </div>
       </div>
